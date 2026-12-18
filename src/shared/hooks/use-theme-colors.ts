@@ -5,6 +5,7 @@ const THEME_COLOR_TOKENS = {
   neonViolet: "--color-neon-violet",
   nebulaBlue: "--color-nebula-blue",
   nebulaCore: "--color-nebula-core",
+  star: "--color-star",
   void: "--color-void",
 } as const
 
@@ -17,6 +18,7 @@ function readThemeColors(): ThemeColors {
     neonViolet: read(THEME_COLOR_TOKENS.neonViolet),
     nebulaBlue: read(THEME_COLOR_TOKENS.nebulaBlue),
     nebulaCore: read(THEME_COLOR_TOKENS.nebulaCore),
+    star: read(THEME_COLOR_TOKENS.star),
     void: read(THEME_COLOR_TOKENS.void),
   }
 }

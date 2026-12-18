@@ -21,7 +21,7 @@
 - 한국어와 영어를 지원하는 다국어 UI
 - Galaxy 영문 표기를 유지한 서버 검색·브랜딩
 - 내비게이션: 모서리 HUD 헤더, 화면 하단 독, 전체 화면 메뉴, Ctrl/Cmd+K 빠른 검색(페이지·가이드·위키)
-- 홈 히어로: 로고 색으로 만든 나선 은하 입자 16,000개(react-three-fiber, Bloom·Chromatic Aberration·Noise·Vignette)와 로고 워드마크, 스크롤에 따라 카메라가 은하로 들어가는 고정 장면
+- 홈 히어로: 로고 색으로 만든 나선 은하 입자 16,000개와 별 껍질(react-three-fiber, postprocessing의 Bloom·Chromatic Aberration·Noise·Vignette), 로고 워드마크, 스크롤에 따라 카메라가 은하로 들어가는 고정 장면
 - 홈 레이아웃: 벤토 그리드, 2026년 업데이트 7건을 가로로 넘기는 고정 스크롤 슬라이드
 - GSAP SplitText·ScrambleText·ScrollTrigger 기반 텍스트·스크롤 연출과 Lenis 부드러운 스크롤
 - motion 기반 페이지 전환, 레이아웃 애니메이션, 자석 버튼, 기울임 카드
@@ -33,14 +33,14 @@
 
 ## 기술 스택
 
-- React 19 (React Compiler)
+- React 19 (React Compiler, `@vitejs/plugin-react`의 `compiler` 옵션과 `oxc-transform-react`)
 - TypeScript 7
 - Vite 8
 - React Router 7 (HashRouter)
 - TanStack Query 5
 - Tailwind CSS 4
 - motion 15, GSAP 3, Lenis
-- three, @react-three/fiber, @react-three/drei, @react-three/postprocessing
+- three, @react-three/fiber, postprocessing
 - radix-ui, lucide-react, sonner, next-themes
 - Zustand
 - Zod

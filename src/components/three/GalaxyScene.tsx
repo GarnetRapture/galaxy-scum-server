@@ -1,12 +1,33 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react"
-import { Canvas, useFrame } from "@react-three/fiber"
-import { Sparkles, Stars } from "@react-three/drei"
-import { Bloom, ChromaticAberration, EffectComposer, Noise, Vignette } from "@react-three/postprocessing"
+import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { useTheme } from "next-themes"
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, MathUtils, NormalBlending, Vector2, type Points } from "three"
+import {
+  BlendFunction,
+  BloomEffect,
+  ChromaticAberrationEffect,
+  EffectComposer,
+  EffectPass,
+  NoiseEffect,
+  RenderPass,
+  VignetteEffect,
+} from "postprocessing"
+import {
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  HalfFloatType,
+  MathUtils,
+  NormalBlending,
+  Vector2,
+  type Points,
+  type PointsMaterial,
+} from "three"
 import { useThemeColors, type ThemeColors } from "@/shared/hooks/use-theme-colors"
 
 const GALAXY_SEED = 20_211_202
+const STAR_SEED = 513_710
+const SPARK_SEED = 2_021
 const GALAXY_PARTICLE_COUNT = 16_000
 const GALAXY_RADIUS = 7
 const GALAXY_ARMS = 3
@@ -29,12 +50,23 @@ const CAMERA_DOLLY = 0.08
 const POINTER_DRIFT_X = 0.9
 const POINTER_DRIFT_Y = 0.5
 const CHROMATIC_OFFSET = new Vector2(0.0012, 0.0008)
-const STARFIELD = { radius: 60, depth: 40, count: 2600, factor: 3, speed: 0.6 } as const
-const CORE_SPARKLES = { count: 120, size: 2.6, speed: 0.3, opacity: 0.8 } as const
-const CORE_SPARKLES_SCALE: [number, number, number] = [10, 2, 10]
+const STAR_COUNT = 2600
+const STAR_INNER_RADIUS = 60
+const STAR_DEPTH = 40
+const STAR_POINT_SIZE = 0.55
+const STAR_DRIFT = 0.006
+const SPARK_COUNT = 120
+const SPARK_SPREAD = { x: 10, y: 2, z: 10 } as const
+const SPARK_POINT_SIZE = 0.09
+const SPARK_PULSE_SPEED = 1.6
+const SPARK_OPACITY = { min: 0.35, max: 0.85 } as const
 const FOG_NEAR = 12
 const FOG_FAR = 46
 const BLOOM_INTENSITY = { dark: 1.25, light: 0.4 } as const
+const BLOOM_THRESHOLD = 0.12
+const BLOOM_SMOOTHING = 0.3
+const NOISE_OPACITY = 0.05
+const VIGNETTE_OFFSET = 0.24
 const VIGNETTE_DARKNESS = { dark: 0.9, light: 0.35 } as const
 
 function seededRandom(seed: number): () => number {
@@ -81,6 +113,124 @@ function createGalaxyGeometry(colors: ThemeColors): BufferGeometry {
   geometry.setAttribute("position", new BufferAttribute(positions, 3))
   geometry.setAttribute("color", new BufferAttribute(vertexColors, 3))
   return geometry
+}
+
+function createStarGeometry(): BufferGeometry {
+  const random = seededRandom(STAR_SEED)
+  const positions = new Float32Array(STAR_COUNT * 3)
+  for (let index = 0; index < STAR_COUNT; index += 1) {
+    const radius = STAR_INNER_RADIUS + random() * STAR_DEPTH
+    const theta = random() * Math.PI * 2
+    const phi = Math.acos(2 * random() - 1)
+    const offset = index * 3
+    positions[offset] = radius * Math.sin(phi) * Math.cos(theta)
+    positions[offset + 1] = radius * Math.cos(phi)
+    positions[offset + 2] = radius * Math.sin(phi) * Math.sin(theta)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute("position", new BufferAttribute(positions, 3))
+  return geometry
+}
+
+function createSparkGeometry(): BufferGeometry {
+  const random = seededRandom(SPARK_SEED)
+  const positions = new Float32Array(SPARK_COUNT * 3)
+  for (let index = 0; index < SPARK_COUNT; index += 1) {
+    const offset = index * 3
+    positions[offset] = (random() - 0.5) * SPARK_SPREAD.x
+    positions[offset + 1] = (random() - 0.5) * SPARK_SPREAD.y
+    positions[offset + 2] = (random() - 0.5) * SPARK_SPREAD.z
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute("position", new BufferAttribute(positions, 3))
+  return geometry
+}
+
+function StarField({ color }: { color: string }) {
+  const pointsRef = useRef<Points>(null)
+  const geometry = useMemo(createStarGeometry, [])
+
+  useEffect(() => () => geometry.dispose(), [geometry])
+
+  useFrame((_, delta) => {
+    const points = pointsRef.current
+    if (points !== null) {
+      points.rotation.y += delta * STAR_DRIFT
+    }
+  })
+
+  return (
+    <points ref={pointsRef} geometry={geometry}>
+      <pointsMaterial color={color} size={STAR_POINT_SIZE} sizeAttenuation transparent depthWrite={false} fog={false} toneMapped={false} />
+    </points>
+  )
+}
+
+function CoreSparks({ color }: { color: string }) {
+  const materialRef = useRef<PointsMaterial>(null)
+  const geometry = useMemo(createSparkGeometry, [])
+
+  useEffect(() => () => geometry.dispose(), [geometry])
+
+  useFrame((state) => {
+    const material = materialRef.current
+    if (material !== null) {
+      const pulse = (Math.sin(state.clock.elapsedTime * SPARK_PULSE_SPEED) + 1) / 2
+      material.opacity = MathUtils.lerp(SPARK_OPACITY.min, SPARK_OPACITY.max, pulse)
+    }
+  })
+
+  return (
+    <points geometry={geometry} position={GALAXY_POSITION}>
+      <pointsMaterial
+        ref={materialRef}
+        color={color}
+        size={SPARK_POINT_SIZE}
+        sizeAttenuation
+        transparent
+        depthWrite={false}
+        blending={AdditiveBlending}
+        toneMapped={false}
+      />
+    </points>
+  )
+}
+
+function PostEffects({ isDark }: { isDark: boolean }) {
+  const { gl, scene, camera, size } = useThree()
+  const composer = useMemo(() => {
+    const effectComposer = new EffectComposer(gl, { frameBufferType: HalfFloatType })
+    const noise = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY })
+    noise.blendMode.opacity.value = NOISE_OPACITY
+    effectComposer.addPass(new RenderPass(scene, camera))
+    effectComposer.addPass(
+      new EffectPass(
+        camera,
+        new BloomEffect({
+          mipmapBlur: true,
+          intensity: isDark ? BLOOM_INTENSITY.dark : BLOOM_INTENSITY.light,
+          luminanceThreshold: BLOOM_THRESHOLD,
+          luminanceSmoothing: BLOOM_SMOOTHING,
+        }),
+        new ChromaticAberrationEffect({ offset: CHROMATIC_OFFSET, radialModulation: false, modulationOffset: 0 }),
+        noise,
+        new VignetteEffect({ offset: VIGNETTE_OFFSET, darkness: isDark ? VIGNETTE_DARKNESS.dark : VIGNETTE_DARKNESS.light }),
+      ),
+    )
+    return effectComposer
+  }, [gl, scene, camera, isDark])
+
+  useEffect(() => {
+    composer.setSize(size.width, size.height)
+  }, [composer, size.width, size.height])
+
+  useEffect(() => () => composer.dispose(), [composer])
+
+  useFrame((_, delta) => {
+    composer.render(delta)
+  }, 1)
+
+  return null
 }
 
 type GalaxyFieldProps = {
@@ -150,16 +300,11 @@ export default function GalaxyScene({ active, progress }: GalaxySceneProps) {
     >
       <color attach="background" args={[colors.void]} />
       <fog attach="fog" args={[colors.void, FOG_NEAR, FOG_FAR]} />
-      <Stars {...STARFIELD} saturation={0} fade />
+      <StarField color={colors.star} />
       <GalaxyField colors={colors} progress={progress} additive={isDark} />
-      <Sparkles {...CORE_SPARKLES} scale={CORE_SPARKLES_SCALE} color={colors.nebulaCore} />
+      <CoreSparks color={colors.nebulaCore} />
       <CameraRig progress={progress} />
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur intensity={isDark ? BLOOM_INTENSITY.dark : BLOOM_INTENSITY.light} luminanceThreshold={0.12} luminanceSmoothing={0.3} />
-        <ChromaticAberration offset={CHROMATIC_OFFSET} radialModulation={false} modulationOffset={0} />
-        <Noise opacity={0.05} />
-        <Vignette eskil={false} offset={0.24} darkness={isDark ? VIGNETTE_DARKNESS.dark : VIGNETTE_DARKNESS.light} />
-      </EffectComposer>
+      <PostEffects isDark={isDark} />
     </Canvas>
   )
 }
