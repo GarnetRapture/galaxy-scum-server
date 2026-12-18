@@ -14,79 +14,42 @@ export type RouteKey =
   | "serverError"
 
 export type RouteConfig = {
+  key: RouteKey
   path: string
-  label: string
-  title: string
-  description: string
   inNav: boolean
+  inFooter: boolean
 }
 
 export const ROUTES: Record<RouteKey, RouteConfig> = {
-  home: {
-    path: "/",
-    label: "홈",
-    title: "갤럭시 서버",
-    description: "갤럭시 서버 소개 및 신규 유저 안내",
-    inNav: true,
-  },
-  guides: {
-    path: "/guides",
-    label: "가이드",
-    title: "게임 가이드",
-    description: "SCUM 게임 가이드 검색",
-    inNav: false,
-  },
-  wiki: {
-    path: "/wiki",
-    label: "SCUM 위키",
-    title: "SCUM 위키 허브",
-    description: "SCUM 공식 위키 기반 내부 요약 허브",
-    inNav: true,
-  },
-  guideDetail: {
-    path: "/guides/:guideId",
-    label: "가이드 상세",
-    title: "가이드",
-    description: "가이드 상세 조회",
-    inNav: false,
-  },
-  serverInfo: {
-    path: "/server-info",
-    label: "서버 정보",
-    title: "갤럭시 서버 정보",
-    description: "갤럭시 서버 규칙, 특징, 정보",
-    inNav: true,
-  },
-  beginner: {
-    path: "/beginner",
-    label: "신규 유저",
-    title: "신규 유저 온보딩",
-    description: "게임 시작부터 초급 단계까지 단계별 가이드",
-    inNav: true,
-  },
-  events: {
-    path: "/events",
-    label: "이벤트",
-    title: "현재 이벤트",
-    description: "갤럭시 서버 이벤트 안내",
-    inNav: false,
-  },
-  notFound: {
-    path: "*",
-    label: "찾을 수 없음",
-    title: "페이지를 찾을 수 없습니다",
-    description: "요청한 페이지가 없습니다",
-    inNav: false,
-  },
-  serverError: {
-    path: "/error",
-    label: "오류",
-    title: "서버 오류",
-    description: "서버에 오류가 발생했습니다",
-    inNav: false,
-  },
+  home: { key: "home", path: "/", inNav: true, inFooter: true },
+  guides: { key: "guides", path: "/guides", inNav: true, inFooter: true },
+  wiki: { key: "wiki", path: "/wiki", inNav: true, inFooter: true },
+  guideDetail: { key: "guideDetail", path: "/guides/:guideId", inNav: false, inFooter: false },
+  serverInfo: { key: "serverInfo", path: "/server-info", inNav: true, inFooter: true },
+  beginner: { key: "beginner", path: "/beginner", inNav: true, inFooter: true },
+  events: { key: "events", path: "/events", inNav: true, inFooter: true },
+  notFound: { key: "notFound", path: "*", inNav: false, inFooter: false },
+  serverError: { key: "serverError", path: "/error", inNav: false, inFooter: false },
 }
 
-export const MAIN_NAV_ROUTES = Object.values(ROUTES).filter(
-  (route) => route.inNav && !route.path.includes(":") && route.path !== "*" && route.path !== "/error"
-)
+const ROUTE_ORDER: readonly RouteKey[] = ["home", "beginner", "serverInfo", "guides", "wiki", "events"]
+
+export const MAIN_NAV_ROUTES: RouteConfig[] = ROUTE_ORDER.map((key) => ROUTES[key]).filter((route) => route.inNav)
+
+export const FOOTER_ROUTES: RouteConfig[] = ROUTE_ORDER.map((key) => ROUTES[key]).filter((route) => route.inFooter)
+
+export function routeLabelKey(key: RouteKey): string {
+  return `routes.${key}.label`
+}
+
+export function routeTitleKey(key: RouteKey): string {
+  return `routes.${key}.title`
+}
+
+export function routeDescriptionKey(key: RouteKey): string {
+  return `routes.${key}.description`
+}
+
+export function guideDetailPath(slug: string): string {
+  return ROUTES.guideDetail.path.replace(":guideId", slug)
+}

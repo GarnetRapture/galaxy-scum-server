@@ -3,10 +3,7 @@ import type {
   ContentImageAsset,
   GalaxyRule,
   KnowledgeSection,
-  LocaleCode,
-  LocalizedText,
   StatRecommendation,
-  VersionKnowledge,
 } from "@/domains/galaxy-server/content/types"
 import { resolveAssetUrl } from "@/shared/utils/asset-url"
 
@@ -199,60 +196,6 @@ export const beginnerRouteSteps: BeginnerRouteStep[] = [
   },
 ]
 
-export const versionKnowledge: VersionKnowledge = {
-  version: "1.3.1.0.125621",
-  releaseDate: "2026-06-30",
-  checkedAt: "2026-07-05",
-  title: {
-    ko: "SCUM: INTO THE WILD - June Update",
-    en: "SCUM: INTO THE WILD - June Update",
-  },
-  highlights: [
-    {
-      id: "wildlife",
-      title: { ko: "자유 배회 랜드 동물 복귀", en: "Free-roaming land animals returned" },
-      summary: {
-        ko: "동물이 별도 사냥 흐름이 아니라 오픈월드 안에서 생물군계, 시간, 거리, 시야, LoD 상태에 따라 존재한다.",
-        en: "Wildlife now exists in the open world through biome, time, distance, visibility, and LoD states rather than a separate hunting flow.",
-      },
-      points: [
-        { ko: "산, 숲, 들판 등 생물군계별 동물 분포가 다르다.", en: "Animal populations differ by biome, including mountains, forests, and fields." },
-        { ko: "쌍안경과 조준경으로 능선과 숲 가장자리를 확인하는 정찰 가치가 커졌다.", en: "Binoculars and scopes matter more for scouting ridges, treelines, and open ground." },
-        { ko: "사체는 포식자를 끌어들일 수 있어 빠른 회수와 이탈 판단이 필요하다.", en: "Carcasses can attract predators, so recovery and disengagement timing matters." },
-      ],
-      sourceIds: ["source-patchtracker-scum-2026-06-30"],
-    },
-    {
-      id: "quest-fish-cooking",
-      title: { ko: "퀘스트, 트로피 물고기, 즉흥 요리", en: "Quest, trophy fish, and improvised cooking" },
-      summary: {
-        ko: "7월 31일까지 진행되는 1.0 기념 사냥 퀘스트, 벽 장식용 트로피 물고기, 기본 해금 즉흥 요리가 추가됐다.",
-        en: "The patch added a 1.0 anniversary hunting quest through July 31, trophy fish wall mounts, and default improvised cooking recipes.",
-      },
-      points: [
-        { ko: "Hunter 상인에게서 기간 한정 퀘스트를 시작할 수 있다.", en: "The limited quest starts at the Hunter trader." },
-        { ko: "Carp, Tuna, Catfish, Pike, Dentex 트로피 물고기를 장식으로 제작할 수 있다.", en: "Carp, Tuna, Catfish, Pike, and Dentex trophy fish can become decorations." },
-        { ko: "Pasta, Rice, Soup, Stew 계열 즉흥 요리는 요리책 없이 기본 제공된다.", en: "Improvised Pasta, Rice, Soup, and Stew recipes are available without a cookbook." },
-      ],
-      sourceIds: ["source-patchtracker-scum-2026-06-30"],
-    },
-    {
-      id: "server-controls",
-      title: { ko: "서버 설정 변화", en: "Server setting changes" },
-      summary: {
-        ko: "동물, 낚시 스팟, 방사능, 깃발 소유, 묘비 수량에 대한 커스텀 서버 제어가 추가됐다.",
-        en: "Custom server controls were added for animals, fishing spots, radiation, flag ownership, and tombstone limits.",
-      },
-      points: [
-        { ko: "동물 활성화, 전체 밀도, 비가상 동물 최대 수, 종별 표현 배율을 조정할 수 있다.", en: "Server settings can control animal enablement, density, non-virtual caps, and species representation multipliers." },
-        { ko: "High-Activity Fishing Spots 설정으로 활성 낚시 스팟 비율을 조정한다.", en: "High-Activity Fishing Spots controls the active fishing spot ratio." },
-        { ko: "Maximum Flags Per Prisoner와 Tombstones Per Squad 설정이 추가됐다.", en: "Maximum Flags Per Prisoner and Tombstones Per Squad settings were added." },
-      ],
-      sourceIds: ["source-patchtracker-scum-2026-06-30"],
-    },
-  ],
-}
-
 export const scumKnowledgeSections: KnowledgeSection[] = [
   {
     id: "attributes",
@@ -285,7 +228,3 @@ export const scumKnowledgeSections: KnowledgeSection[] = [
     sourceIds: ["source-scum-fandom-skills"],
   },
 ]
-
-export function pickLocalizedText(text: LocalizedText, locale: LocaleCode): string {
-  return text[locale]
-}

@@ -1,6 +1,4 @@
-export type LocaleCode = "ko" | "en"
-
-export type LocalizedText = Record<LocaleCode, string>
+import type { LocalizedText } from "@/shared/types"
 
 export type ContentImageAsset = {
   src: string

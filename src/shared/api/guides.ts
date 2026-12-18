@@ -2,32 +2,45 @@
  * 가이드 API
  */
 
-import type { GuideEntry } from "@/domains/scum/guides/types"
-import { getGuidesData, getGuideById } from "@/data/guides.data"
+import { queryOptions } from "@tanstack/react-query"
+import { getGuideById, getGuideBySlug, getGuidesData } from "@/data/guides.data"
+import type { GuideEntry, GuideSearchFilter } from "@/domains/scum/guides/types"
 
-export async function searchGuides(filters?: {
-  query?: string
-  category?: string
-  minPriority?: number
-  tags?: string[]
-}): Promise<GuideEntry[]> {
-  return getGuidesData(filters)
+const RELATED_GUIDE_LIMIT = 3
+
+export function searchGuides(filters: GuideSearchFilter): Promise<GuideEntry[]> {
+  return Promise.resolve(getGuidesData(filters))
 }
 
-export async function getGuideDetail(id: string): Promise<GuideEntry | null> {
-  const guide = getGuideById(id)
-  return guide || null
+export function getGuideDetail(idOrSlug: string): Promise<GuideEntry | null> {
+  return Promise.resolve(getGuideById(idOrSlug) ?? getGuideBySlug(idOrSlug) ?? null)
 }
 
-export async function getRelatedGuides(
-  guideId: string,
-  limit: number = 3
-): Promise<GuideEntry[]> {
-  const guide = getGuideById(guideId)
-  if (!guide || !guide.relatedGuideIds) return []
+export function guidesSearchQuery(filters: GuideSearchFilter) {
+  return queryOptions({
+    queryKey: ["guides", filters],
+    queryFn: () => searchGuides(filters),
+  })
+}
 
-  return guide.relatedGuideIds
-    .slice(0, limit)
-    .map((id) => getGuideById(id))
-    .filter((g): g is GuideEntry => g !== undefined)
+export function guideDetailQuery(idOrSlug: string) {
+  return queryOptions({
+    queryKey: ["guide", idOrSlug],
+    queryFn: () => getGuideDetail(idOrSlug),
+  })
+}
+
+export function relatedGuidesQuery(guide: GuideEntry) {
+  return queryOptions({
+    queryKey: ["related-guides", guide.id],
+    queryFn: () => getRelatedGuides(guide),
+  })
+}
+
+export function getRelatedGuides(guide: GuideEntry): Promise<GuideEntry[]> {
+  const related = (guide.relatedGuideIds ?? []).slice(0, RELATED_GUIDE_LIMIT).flatMap((id) => {
+    const relatedGuide = getGuideById(id)
+    return relatedGuide === undefined ? [] : [relatedGuide]
+  })
+  return Promise.resolve(related)
 }

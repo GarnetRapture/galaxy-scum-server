@@ -1,77 +1,66 @@
-import React from "react"
-import { Calendar, Circle, CircleDot, Gift } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/Card"
-import { Badge } from "@/components/ui/Badge"
-import { cn } from "@/shared/utils/cn"
+import { CalendarDays, Circle, CircleDot, Gift } from "lucide-react"
+import { MotionCard } from "@/components/motion"
+import { Avatar, Badge, Card, CardContent, CardDescription, CardTitle } from "@/components/ui"
+import type { GalaxyServerEventStatus, ScheduledGalaxyServerEvent } from "@/domains/galaxy-server/event/types"
+import { useLanguage } from "@/i18n"
+import { GALAXY_SERVER, type UiTone } from "@/shared/types/constants"
+import { initialsOf } from "@/shared/utils/initials"
 
-export interface EventCardProps {
-  title: string
-  description: string
-  startDate: string
-  endDate: string
-  reward: string
-  status: "live" | "upcoming" | "ended"
-  type: "weekend" | "special" | "experience"
-  className?: string
+const EVENT_STATUS_TONES: Record<GalaxyServerEventStatus, UiTone> = {
+  live: "green",
+  upcoming: "yellow",
+  ended: "muted",
 }
 
-export const EventCard = React.forwardRef<HTMLDivElement, EventCardProps>(
-  ({ title, description, startDate, endDate, reward, status, type, className }, ref) => {
-    const statusColor = {
-      live: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
-      upcoming: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-      ended: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
-    }
+export type EventCardProps = {
+  event: ScheduledGalaxyServerEvent
+  index?: number
+}
 
-    const typeLabel = {
-      weekend: "주말 이벤트",
-      special: "특별 이벤트",
-      experience: "경험치 이벤트",
-    }
+export function EventCard({ event, index = 0 }: EventCardProps) {
+  const { t, pick, formatDate } = useLanguage()
+  const StatusIcon = event.status === "live" ? CircleDot : Circle
 
-    const statusLabel = {
-      live: "진행중",
-      upcoming: "예정",
-      ended: "종료",
-    }
-
-    const StatusIcon = status === "live" ? CircleDot : Circle
-
-    return (
-      <Card ref={ref} className={cn("hover:shadow-lg transition-all", className)}>
-        <CardContent className="p-6">
-          <div className="flex items-start justify-between mb-3">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                {title}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                {description}
-              </p>
-            </div>
-            <Badge className={statusColor[status]}>
-              <StatusIcon className="w-3 h-3" />
-              {statusLabel[status]}
+  return (
+    <MotionCard delay={index * 0.06} tilt={false}>
+      <Card interactive className={event.status === "live" ? "ring-neon-green/60" : undefined}>
+        <CardContent>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={EVENT_STATUS_TONES[event.status]}>
+              <StatusIcon aria-hidden className={event.status === "live" ? "animate-pulse" : undefined} />
+              {t(`events.status.${event.status}`)}
             </Badge>
+            <Badge tone="muted">{t(`events.type.${event.type}`)}</Badge>
           </div>
-
-          <div className="mb-3">
-            <Badge variant="secondary">{typeLabel[type]}</Badge>
-          </div>
-
-          <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              {startDate} ~ {endDate}
+          <CardTitle className="text-lg">{pick(event.title)}</CardTitle>
+          <CardDescription>{pick(event.description)}</CardDescription>
+          <dl className="grid gap-3 border-t border-line pt-4 text-sm text-ink-dim sm:grid-cols-2">
+            <div className="flex items-start gap-2">
+              <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0 text-neon" />
+              <div>
+                <dt className="sr-only">{t("events.scheduleLabel")}</dt>
+                <dd className="font-mono text-xs">
+                  {formatDate(event.schedule.startDate)} – {formatDate(event.schedule.endDate)}
+                  {event.schedule.time === undefined ? null : ` · ${event.schedule.time}`}
+                </dd>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Gift className="w-4 h-4" />
-              {reward}
-            </div>
-          </div>
+            {event.reward === undefined ? null : (
+              <div className="flex items-start gap-2">
+                <Gift aria-hidden className="mt-0.5 size-4 shrink-0 text-neon-violet" />
+                <div>
+                  <dt className="sr-only">{t("events.rewardLabel")}</dt>
+                  <dd>{pick(event.reward)}</dd>
+                </div>
+              </div>
+            )}
+          </dl>
+          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-mute">
+            <Avatar fallback={initialsOf(GALAXY_SERVER.NOTICE_AUTHOR)} size="sm" />
+            {t("events.authorLabel", { name: GALAXY_SERVER.NOTICE_AUTHOR })}
+          </p>
         </CardContent>
       </Card>
-    )
-  }
-)
-EventCard.displayName = "EventCard"
+    </MotionCard>
+  )
+}

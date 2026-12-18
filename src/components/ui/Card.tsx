@@ -1,46 +1,62 @@
-import React from "react"
+import type { ComponentProps } from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/shared/utils/cn"
 
-export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("rounded-lg border border-[var(--scum-border)] bg-[rgba(17,21,46,0.82)] text-[var(--scum-text-primary)]", className)}
+export const cardVariants = cva("cy-chamfer relative flex flex-col text-ink ring-1 ring-inset ring-line", {
+  variants: {
+    surface: {
+      panel: "bg-panel backdrop-blur-xl",
+      strong: "bg-panel-strong backdrop-blur-xl",
+      ghost: "bg-transparent",
+    },
+    frame: {
+      true: "cy-frame",
+      false: "",
+    },
+    interactive: {
+      true: "transition-[background-color,box-shadow] duration-500 ease-cyber hover:bg-panel-strong hover:ring-line-strong",
+      false: "",
+    },
+  },
+  defaultVariants: {
+    surface: "panel",
+    frame: true,
+    interactive: false,
+  },
+})
+
+export type CardProps = ComponentProps<"div"> & VariantProps<typeof cardVariants>
+
+export function Card({ className, surface, frame, interactive, ...props }: CardProps) {
+  return <div data-slot="card" className={cn(cardVariants({ surface, frame, interactive }), className)} {...props} />
+}
+
+export function CardHeader({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-header" className={cn("flex items-start gap-3 p-6 pb-0", className)} {...props} />
+}
+
+export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
+  return (
+    <h3
+      data-slot="card-title"
+      className={cn("font-display text-base font-semibold uppercase tracking-heading text-ink", className)}
       {...props}
     />
   )
-)
-Card.displayName = "Card"
+}
 
-export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col gap-1.5 p-6", className)} {...props} />
-  )
-)
-CardHeader.displayName = "CardHeader"
+export function CardAction({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-action" className={cn("ml-auto shrink-0", className)} {...props} />
+}
 
-export const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h2 ref={ref} className={cn("text-2xl font-bold leading-none tracking-normal text-[var(--scum-text-primary)]", className)} {...props} />
-  )
-)
-CardTitle.displayName = "CardTitle"
+export function CardDescription({ className, ...props }: ComponentProps<"p">) {
+  return <p data-slot="card-description" className={cn("text-sm leading-relaxed text-ink-dim", className)} {...props} />
+}
 
-export const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn("text-sm text-[var(--scum-text-secondary)]", className)} {...props} />
-  )
-)
-CardDescription.displayName = "CardDescription"
+export function CardContent({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-content" className={cn("flex flex-col gap-4 p-6", className)} {...props} />
+}
 
-export const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
-)
-CardContent.displayName = "CardContent"
-
-export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex items-center p-6 pt-0", className)} {...props} />
-  )
-)
-CardFooter.displayName = "CardFooter"
+export function CardFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-footer" className={cn("mt-auto flex flex-wrap items-center gap-3 p-6 pt-0", className)} {...props} />
+}

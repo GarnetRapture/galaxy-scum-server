@@ -1,0 +1,270 @@
+@property --cy-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer components {
+  .cy-chamfer {
+    --cy-cut: var(--cy-cut-md);
+    clip-path: polygon(
+      var(--cy-cut) 0,
+      100% 0,
+      100% calc(100% - var(--cy-cut)),
+      calc(100% - var(--cy-cut)) 100%,
+      0 100%,
+      0 var(--cy-cut)
+    );
+  }
+
+  .cy-chamfer-sm {
+    --cy-cut: var(--cy-cut-sm);
+  }
+
+  .cy-chamfer-lg {
+    --cy-cut: var(--cy-cut-lg);
+  }
+
+  .cy-frame {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cy-frame::before,
+  .cy-frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-neon);
+    pointer-events: none;
+    opacity: 0.9;
+    transition:
+      width 0.45s var(--ease-cyber),
+      height 0.45s var(--ease-cyber),
+      border-color 0.3s var(--ease-cyber);
+  }
+
+  .cy-frame::before {
+    top: 0;
+    right: 0;
+    border-top: 2px solid;
+    border-right: 2px solid;
+  }
+
+  .cy-frame::after {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .cy-frame:hover::before,
+  .cy-frame:hover::after,
+  .cy-frame:focus-within::before,
+  .cy-frame:focus-within::after {
+    width: 32px;
+    height: 32px;
+    border-color: var(--color-neon-violet);
+  }
+
+  .cy-glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cy-glitch::before,
+  .cy-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-cyber);
+  }
+
+  .cy-glitch::before {
+    color: var(--color-neon-violet);
+    transform: translateX(-2px);
+    clip-path: inset(0 0 62% 0);
+  }
+
+  .cy-glitch::after {
+    color: var(--color-neon);
+    transform: translateX(2px);
+    clip-path: inset(58% 0 0 0);
+  }
+
+  .cy-glitch:hover::before,
+  .cy-glitch:focus-visible::before,
+  .group:hover .cy-glitch::before,
+  .group:focus-visible .cy-glitch::before {
+    opacity: 1;
+    animation: var(--animate-glitch-a);
+  }
+
+  .cy-glitch:hover::after,
+  .cy-glitch:focus-visible::after,
+  .group:hover .cy-glitch::after,
+  .group:focus-visible .cy-glitch::after {
+    opacity: 1;
+    animation: var(--animate-glitch-b);
+  }
+
+  .cy-neon-text {
+    color: var(--color-neon);
+    text-shadow:
+      0 0 6px color-mix(in oklab, var(--color-neon) 60%, transparent),
+      0 0 22px color-mix(in oklab, var(--color-neon) 35%, transparent);
+  }
+
+  .cy-gradient-text {
+    background-image: linear-gradient(100deg, var(--color-neon) 0%, var(--color-neon-violet) 60%, var(--color-star) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cy-stripe {
+    background-image: repeating-linear-gradient(-45deg, var(--color-neon-yellow) 0 10px, var(--color-void) 10px 20px);
+  }
+
+  .cy-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cy-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.14) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-cyber);
+    pointer-events: none;
+  }
+
+  .cy-sweep:hover::after,
+  .cy-sweep:focus-visible::after {
+    transform: translateX(120%);
+  }
+
+  .cy-border-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cy-border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    background-image: conic-gradient(
+      from var(--cy-angle),
+      transparent 0 58%,
+      var(--color-neon) 72%,
+      var(--color-neon-violet) 84%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: var(--animate-border-spin);
+    pointer-events: none;
+  }
+
+  .cy-skeleton {
+    background-image: linear-gradient(90deg, var(--color-deep) 0%, var(--color-line) 50%, var(--color-deep) 100%);
+    background-size: 200% 100%;
+    animation: cy-skeleton 1.6s linear infinite;
+  }
+
+  .cy-divider {
+    height: 1px;
+    border: 0;
+    background-image: linear-gradient(90deg, transparent, var(--color-line-strong) 20%, var(--color-neon) 50%, var(--color-line-strong) 80%, transparent);
+  }
+
+  .cy-scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+
+  .cy-scanlines::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 32vh;
+    background-image: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-neon) 6%, transparent), transparent);
+    animation: var(--animate-scan);
+  }
+
+  .cy-grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 71;
+    pointer-events: none;
+    background-image: var(--cy-grain-image);
+    opacity: 0.07;
+    animation: var(--animate-grain);
+  }
+
+  .light .cy-grain {
+    opacity: 0.04;
+  }
+
+  .light .cy-scanlines {
+    opacity: 0.35;
+  }
+
+  .cy-starfield {
+    background-image:
+      radial-gradient(circle 1.2px at 8px 16px, var(--color-ink) 98%, transparent 100%),
+      radial-gradient(circle 0.9px at 32px 9px, var(--color-star) 98%, transparent 100%),
+      radial-gradient(circle 1.1px at 55px 34px, var(--color-star) 98%, transparent 100%),
+      radial-gradient(circle 0.8px at 71px 66px, var(--color-ink) 98%, transparent 100%),
+      radial-gradient(circle 0.7px at 18px 58px, var(--color-star) 98%, transparent 100%),
+      radial-gradient(circle 1px at 43px 71px, var(--color-ink) 98%, transparent 100%);
+    background-size: 80px 80px;
+  }
+
+  .cy-nebula {
+    background-image:
+      radial-gradient(ellipse 70% 52% at 48% 55%, color-mix(in oklab, var(--color-neon-violet) 34%, transparent) 0%, color-mix(in oklab, var(--color-nebula-indigo) 42%, transparent) 38%, transparent 74%),
+      radial-gradient(ellipse 60% 14% at 50% 64%, color-mix(in oklab, var(--color-nebula-blue) 30%, transparent) 0%, transparent 72%);
+  }
+
+  .cy-grid-bg {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cy-glitch::before,
+    .cy-glitch::after,
+    .cy-scanlines::after,
+    .cy-grain,
+    .cy-border-glow::before,
+    .cy-skeleton {
+      animation: none;
+    }
+
+    .cy-sweep::after {
+      transition: none;
+    }
+  }
+}

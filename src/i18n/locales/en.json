@@ -1,28 +1,136 @@
 {
   "site": {
     "title": "Galaxy Server",
-    "subtitle": "[KOR_PVE] SCUM Official Server · Since 2021",
-    "description": "Post-apocalyptic PVE community server for veterans and newcomers"
+    "subtitle": "[KOR_PVE] SCUM PVE Community Server · Since 2021",
+    "description": "Post-apocalyptic PVE community server for veterans and newcomers",
+    "documentTitle": "{{page}} · Galaxy Server",
+    "logoAlt": "SCUM GALAXY logo"
   },
-  "nav": {
-    "home": "Home",
-    "guides": "Guides",
-    "wiki": "SCUM Wiki",
-    "beginner": "Beginner",
-    "serverInfo": "Server Info",
-    "events": "Events"
+  "routes": {
+    "home": {
+      "label": "Home",
+      "title": "Home",
+      "description": "Current SCUM patches, recommended stats, and server rules for the Korean Galaxy PvE server on one screen."
+    },
+    "guides": {
+      "label": "Guides",
+      "title": "Game Guides",
+      "description": "Browse SCUM systems, Galaxy server rules, quests, and beginner routes in one place."
+    },
+    "wiki": {
+      "label": "SCUM Wiki",
+      "title": "SCUM Wiki Hub",
+      "description": "Read core SCUM Wiki extracts and the game overview inside the app, and search wiki pages, categories, and images."
+    },
+    "guideDetail": {
+      "label": "Guide",
+      "title": "Guide Detail",
+      "description": "Read the SCUM guide body with its sources and related guides."
+    },
+    "serverInfo": {
+      "label": "Server Info",
+      "title": "Galaxy Server Info",
+      "description": "Galaxy server rules, newcomer support, loot zones, and current SCUM server-setting changes."
+    },
+    "beginner": {
+      "label": "Beginner",
+      "title": "New Player Guide",
+      "description": "Follow the step-by-step survival route and Galaxy server tips from your first spawn to endgame content."
+    },
+    "events": {
+      "label": "Events",
+      "title": "Galaxy Server Events",
+      "description": "Schedules, rewards, and status of Galaxy server events announced on Discord."
+    },
+    "notFound": {
+      "label": "Not Found",
+      "title": "Page Not Found",
+      "description": "The page you requested does not exist."
+    },
+    "serverError": {
+      "label": "Server Error",
+      "title": "Server Error",
+      "description": "A temporary problem occurred. Please try again shortly."
+    }
+  },
+  "language": {
+    "ko": "한국어",
+    "en": "English"
   },
   "header": {
+    "homeLabel": "Galaxy Server home",
+    "mainNavigation": "Main navigation",
+    "language": "Language",
+    "menu": "Menu",
+    "commandPalette": "Quick search",
+    "shortcut": "Ctrl K",
     "themeToggle": "Toggle theme"
   },
+  "nav": {
+    "dockLabel": "Quick navigation"
+  },
+  "menu": {
+    "kicker": "Navigate"
+  },
+  "command": {
+    "label": "Quick search",
+    "placeholder": "Search pages, guides, and wiki",
+    "empty": "No results found",
+    "hint": "↑↓ Move · Enter Open · Esc Close",
+    "groups": {
+      "pages": "Pages",
+      "guides": "Guides",
+      "wiki": "Wiki"
+    }
+  },
+  "common": {
+    "discord": "Discord",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "serverAddress": "Server address",
+    "loading": "Loading",
+    "notAvailable": "N/A",
+    "clearSearch": "Clear search",
+    "removeFilter": "Remove filter",
+    "dangerLevel": "Danger {{level}}/{{max}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageNumber": "Page {{page}}"
+  },
+  "boot": {
+    "title": "GALAXY TERMINAL BOOT",
+    "handshake": "Handshaking with server {{address}}",
+    "sync": "Syncing SCUM {{version}} data",
+    "rules": "Loaded {{count}} Galaxy rules",
+    "ready": "Ready to connect",
+    "skip": "Skip"
+  },
+  "sources": {
+    "label": "Sources",
+    "checkedAt": "Checked {{date}}"
+  },
   "home": {
-    "kicker": "KOR_PVE · Galaxy · SCUM 1.3.1",
+    "kicker": "KOR_PVE · Galaxy · SCUM {{version}}",
     "title": "Galaxy PVE Server",
     "description": "A wiki-style SCUM playbook for new and returning players on the Korean Galaxy PvE server, keeping the required English Galaxy identity visible while covering current patches, recommended stats, and server rules.",
     "startGuide": "Start Guide",
     "serverRules": "Server Rules",
     "serverIp": "Server IP",
-    "discordNewTab": "Discord opens in a new tab",
+    "scrollCue": "Scroll to enter the galaxy",
+    "featuresLabel": "Server features",
+    "highlightsKicker": "Patch highlights",
+    "highlightsTitle": "The 2026 SCUM update arc",
+    "metrics": {
+      "rules": "Server rules",
+      "guides": "Guides",
+      "patches": "Tracked patches",
+      "missions": "Trader mission lines"
+    },
+    "latestUpdateTitle": "Latest SCUM Update",
+    "latestUpdateDescription": "The current live build and its key changes, verified against the official Steam news posts.",
+    "viewPatchHistory": "View patch history",
     "currentInfoBasis": "Current Information Basis",
     "recommendedStart": "Recommended Start",
     "recommendedStartTitle": "Start with STR3 · CON3 · DEX3 · INT3",
@@ -35,19 +143,16 @@
     "viewAllRules": "View All Rules"
   },
   "hero": {
-    "title": "GALAXY SERVER",
     "pveOnly": "PVE ONLY",
     "welcomePack": "WELCOME PACK",
     "beginnerGuide": "NEWBIE GUIDE",
     "weekendEvents": "WEEKEND EVENTS",
-    "experienceEvent": "EXPERIENCE EVENT ACTIVE",
-    "viewGuides": "VIEW GUIDES",
+    "experienceEvent": "EXPERIENCE EVENTS",
     "joinDiscord": "JOIN DISCORD"
   },
   "newcomer": {
     "kicker": "New Player",
     "title": "NEWCOMER GUIDE",
-    "subtitle": "Essential information for new players joining SCUM and Galaxy Server",
     "lead": "A starter walkthrough built so first-time SCUM players and newcomers to Galaxy Server don't miss the first survival loop.",
     "survivalGuide": "Survival Guide",
     "survivalDesc": "Character creation, securing water and food, and finding your first shelter, step by step.",
@@ -62,19 +167,29 @@
     "discordNewTab": "Discord opens in a new tab"
   },
   "version": {
-    "title": "SCUM VERSION STATUS",
-    "subtitle": "INTO THE WILD update: major features and information status",
     "loadError": "Version information could not be loaded.",
-    "versionInfo": "VERSION INFORMATION",
-    "versionNumber": "VERSION NUMBER",
-    "releaseDate": "RELEASE DATE",
+    "liveBuild": "LIVE BUILD",
+    "releaseDate": "PUBLISHED",
     "officialReleaseDate": "OFFICIAL RELEASE DATE",
-    "verificationStatus": "INFORMATION STATUS",
-    "latestFeatures": "Latest Update Features",
+    "trackedPatches": "TRACKED PATCHES",
     "featureCount": "Latest Update Features ({{count}})",
     "lastChecked": "Last Checked",
-    "lastCheckedLine": "Last Checked: {{date}}",
-    "reviewByLine": " · Review By: {{date}}"
+    "reviewByLine": " · Review By: {{date}}",
+    "filterLabel": "Update type filter",
+    "filter": {
+      "all": "All",
+      "major": "Major update",
+      "minor": "Minor update",
+      "hotfix": "Hotfix"
+    }
+  },
+  "serverSettings": {
+    "caption": "Custom server settings added by the 2026 SCUM updates, with their current defaults",
+    "setting": "Setting",
+    "value": "Current value",
+    "range": "Range",
+    "location": "Location",
+    "introducedIn": "Introduced in"
   },
   "guides": {
     "kicker": "SCUM Guide Library",
@@ -92,103 +207,155 @@
     "noResults": "No results found",
     "noResultsWithFilter": "Try adjusting your filters.",
     "noResultsNoFilter": "Try a search term or category.",
-    "adjustFilters": "Try adjusting your filters",
     "clearFilters": "CLEAR FILTERS",
+    "allPriorities": "All",
+    "groups": {
+      "BEGINNER": "Getting started",
+      "RESOURCE_MANAGEMENT": "Resources",
+      "PRODUCTIVITY": "Production & combat",
+      "BASE_AND_MOVEMENT": "Bases & travel",
+      "LOCATION_AND_DANGER": "Locations & danger",
+      "METAGAME": "Meta content",
+      "GALAXY_SERVER": "Galaxy Server"
+    },
+    "loadError": "Guides could not be loaded.",
     "backToList": "Back to Guides",
     "notFound": "Guide not found.",
+    "notFoundDesc": "Check the address or find the guide again from the guide list.",
+    "detailKicker": "GUIDE // {{id}}",
+    "bodyLabel": "Guide body",
     "priorityLabel": "Priority: {{priority}}",
     "guideInfo": "GUIDE INFORMATION",
-    "verificationStatus": "Information Status",
     "freshness": "Freshness",
     "knowledgeScope": "Knowledge Scope",
     "reviewRecommended": "Review Recommended",
     "reviewRecommendedNote": "Confirm whether this has changed before {{date}}.",
-    "source": "Source",
-    "sourceLabel": "Source:",
     "lastCheckedLabel": "Last Checked",
     "missionSectionTitle": "Full Missions by Trader",
     "traderCount": "{{count}} traders",
     "missionLineCount": "{{count}} mission source lines",
     "extractedAt": "Extracted: {{date}}",
-    "missionsCount": "{{count}} Missions",
-    "relatedGuides": "Related Guides",
-    "viewMore": "View"
+    "relatedKicker": "Read next",
+    "relatedGuides": "Related Guides"
   },
   "beginner": {
+    "kicker": "Galaxy PVE · Beginner",
     "title": "New Player Guide",
-    "subtitle": "Character creation, recommended stats, Galaxy server rules, and the first looting loop are arranged in actual play order.",
+    "subtitle": "From your first spawn to advanced content, a survival route that reflects the latest SCUM patches and Galaxy server rules, arranged in actual play order.",
+    "routeKicker": "Onboarding route",
+    "routeTitle": "Step-by-step survival route",
+    "reset": "Reset progress",
+    "loadError": "The new player guide could not be loaded.",
+    "stepNavLabel": "Onboarding steps",
+    "stepLabel": "Step {{step}} · {{duration}}",
     "progress": "PROGRESS",
-    "step": "STEP",
+    "progressCount": "{{current}} / {{total}}",
+    "completedCount": "{{completed}} of {{total}} steps complete",
+    "completedBadge": "Complete",
     "objectives": "OBJECTIVES",
-    "tips": "TIPS",
+    "galaxyTipsKicker": "Galaxy only",
     "galaxyTips": "GALAXY SERVER TIPS",
-    "checklist": "CHECKLIST",
     "complete": "Mark Complete",
     "next": "Next Step",
     "statSectionKicker": "Character Build",
     "statSectionTitle": "Recommended Starter Stats",
-    "progressCount": "{{current}} / {{total}}",
     "toastStepDoneTitle": "{{step}} Complete",
     "toastStepDoneDesc": "Moving on to the next step.",
     "toastAllDoneTitle": "All steps complete",
     "toastAllDoneDesc": "Time to try it out on Galaxy Server."
   },
   "events": {
+    "kicker": "Galaxy Notice",
     "title": "GALAXY SERVER EVENTS",
-    "subtitle": "Event history from Discord notices and how to check current announcements, arranged as a card list.",
+    "subtitle": "Event history announced on Discord, arranged by schedule and status.",
     "all": "ALL",
-    "weekendEvent": "WEEKEND EVENTS",
-    "specialEvent": "SPECIAL EVENTS",
-    "experienceEvent": "EXPERIENCE EVENTS",
-    "live": "Live",
-    "upcoming": "Upcoming",
-    "ended": "Ended",
-    "ongoing": "ONGOING NOW",
+    "typeFilterLabel": "Event type",
+    "statusFilterLabel": "Event status",
+    "type": {
+      "weekend": "Weekend event",
+      "special": "Special event",
+      "experience": "Experience event"
+    },
+    "status": {
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "ended": "Ended"
+    },
+    "metrics": {
+      "total": "Total events"
+    },
+    "scheduleLabel": "Schedule",
+    "rewardLabel": "Reward",
     "noEvents": "No events found",
+    "loadError": "Events could not be loaded.",
+    "discordHint": "Check the Discord notice channel for the latest events and rewards.",
     "authorLabel": "Author: {{name}}"
   },
   "serverInfo": {
+    "kicker": "KOR_PVE · Galaxy · Since 2021",
     "title": "GALAXY SERVER INFO",
     "subtitle": "Review Galaxy PvE server rules, newcomer support, looting rotation policy, and current SCUM server-setting changes in one place.",
-    "overview": "SERVER OVERVIEW",
-    "overviewDesc": "Basic information about Galaxy Server",
-    "rules": "SERVER RULES",
-    "rulesDesc": "Rules and policies for PVE server",
-    "features": "FEATURES",
-    "featuresDesc": "Various support for new players",
-    "farmingAreas": "FARMING AREAS",
-    "farmingAreasDesc": "Difficulty-based farming location guide",
-    "discord": "DISCORD COMMUNITY",
-    "discordDesc": "Connect with other players",
-    "joinDiscord": "JOIN DISCORD",
+    "loadError": "Server operation details could not be loaded.",
+    "programs": {
+      "kicker": "Support programs",
+      "title": "Newcomer support",
+      "description": "Welcome packs, returning support, vehicle support, and PvP-intended player matching are handled through Discord.",
+      "process": "How to apply",
+      "returnPolicy": "Return policy",
+      "duration": "Duration"
+    },
+    "farming": {
+      "kicker": "Loot zones",
+      "title": "Loot zones by difficulty",
+      "rewards": "Key rewards",
+      "recommendation": "Recommended: {{value}}"
+    },
+    "farmingLevel": {
+      "starter": "Newcomer",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "endgame": "Endgame"
+    },
+    "join": {
+      "kicker": "How to join",
+      "title": "Joining Galaxy Server"
+    },
+    "channels": {
+      "kicker": "Discord",
+      "title": "Discord channels"
+    },
+    "notice": {
+      "kicker": "Notice author",
+      "contact": "Contact: {{method}}"
+    },
+    "severity": {
+      "critical": "Critical",
+      "important": "Important",
+      "standard": "Standard"
+    },
     "pveTitle": "PVE",
     "pveDesc": "A cooperative server where bases, flags, vehicles, and items are protected from player intrusion.",
     "squadPolicy": "Squad Policy",
     "squadPolicyDesc": "One flag per squad and a maximum of seven squad members.",
     "vehicleCare": "Vehicle Care",
     "vehicleCareDesc": "Vehicles must be started and moved every 10 days; unattended trader parking is forbidden.",
-    "discordCardDesc": "Welcome packs, returning support, vehicle support, and PvP-intended player matching are handled through Discord.",
-    "serverIpTitle": "Server IP",
-    "serverIpDesc": "Use this address in the SCUM server list or direct connection flow.",
     "rulesKicker": "Server Rules",
     "rulesTitle": "Galaxy PvE Rules",
-    "noticeLabel": "Notice {{n}}",
-    "ruleSeverityStandard": "Standard",
-    "ruleSeverityImportant": "Important",
-    "ruleSeverityCritical": "Critical",
-    "settingsTitle": "Current Server Setting Changes"
+    "settingsTitle": "Current Server Setting Changes",
+    "settingsDescription": "Custom server settings added by the 2026 SCUM updates, with their current defaults. Check the Discord notices for the values Galaxy Server actually applies.",
+    "patchKicker": "Patch history",
+    "patchTitle": "SCUM update timeline"
   },
   "serverInfoCard": {
     "loadError": "Server information could not be loaded.",
     "metaLine": "{{playStyle}} · Since {{year}} · Notice Author: {{author}}",
     "roomTitle": "Search Room Title",
-    "serverInfoTitle": "Server Information",
     "playStyle": "Play Style",
     "operatingSince": "Operating Since",
     "yearSuffix": "{{year}}",
     "sentry": "Sentry",
     "none": "None (PVE)",
-    "noticeAuthor": "Notice Author",
     "connectIp": "Connection IP",
     "searchKeywords": "Search Keywords",
     "supportFeatures": "Supported Features",
@@ -203,28 +370,68 @@
     "weekendEventOff": "Not currently running",
     "experienceEvent": "Experience Event",
     "experienceEventOn": "Currently active",
-    "experienceEventOff": "Scheduled",
+    "experienceEventUpcoming": "Scheduled",
+    "experienceEventOff": "None running now (check Discord notices)",
     "notSupported": "Not supported",
     "communityVibe": "Community Vibe",
     "communityVibeDesc": "A family-like atmosphere where veterans and newcomers coexist.",
     "otherFeatures": "Other Features",
-    "joinDiscord": "Join Discord",
     "lastChecked": "Last Checked: {{date}}"
   },
   "wiki": {
+    "kicker": "SCUM Wiki Hub",
     "title": "SCUM Wiki Hub",
-    "description": "Pages, categories, and images pulled from the official SCUM Wiki API, organized so you can find what you need inside Galaxy Server without leaving the app. This isn't a full copy of the source wiki — it's built for quick lookup and scanning.",
-    "sourceBasis": "Source Basis",
-    "sourceSummary": "{{name}} · {{pages}} pages · {{categories}} categories · {{images}} image entries · {{cachedImages}} local images",
+    "description": "Read core extracts from the official SCUM Wiki API and the game overview right inside the app, and search wiki pages, categories, and images.",
+    "sourceChecked": "{{name}} · Checked {{date}}",
+    "sourceSynced": "{{name}} · Synced {{date}}",
     "openOriginal": "Open Original",
+    "viewDetail": "View Details",
+    "viewLabel": "Wiki view",
+    "views": {
+      "overview": "Overview",
+      "game": "Game overview",
+      "extracts": "Extracts",
+      "pages": "All pages",
+      "categories": "Categories",
+      "images": "Images"
+    },
+    "metrics": {
+      "pages": "Pages",
+      "categories": "Categories",
+      "images": "Image entries",
+      "cachedImages": "Local images"
+    },
+    "searchLabel": "Search the wiki",
     "searchPlaceholder": "Search SCUM pages, categories, images",
-    "viewOverview": "Overview",
-    "viewPages": "All Pages",
-    "viewCategories": "Categories",
-    "viewImages": "Images",
-    "loading": "Loading the SCUM wiki catalog.",
+    "resultCount": "{{count}} results",
+    "noResults": "No results found",
+    "noResultsDesc": "Try a different search term.",
     "loadError": "The SCUM wiki catalog could not be loaded.",
-    "viewDetail": "View Details"
+    "loadErrorDesc": "Try again shortly or open the original wiki.",
+    "extractLabel": "{{title}} extract",
+    "readExtract": "Read full extract",
+    "extractSource": "Original text extracted from {{name}}.",
+    "imageMeta": "{{mime}} · {{size}} bytes",
+    "importance": {
+      "essential": "Essential",
+      "important": "Important",
+      "optional": "Optional"
+    },
+    "game": {
+      "developer": "Developer",
+      "publisher": "Publisher",
+      "platform": "Platform",
+      "genre": "Genre",
+      "releaseDate": "Official release",
+      "mechanicsKicker": "Core systems",
+      "mechanicsTitle": "SCUM core mechanics",
+      "locationsKicker": "Locations",
+      "locationsTitle": "Difficulty by location",
+      "resources": "Resources",
+      "threats": "Threats",
+      "animalsKicker": "Wildlife",
+      "animalsTitle": "{{count}} animal species tunable in server settings"
+    }
   },
   "discord": {
     "title": "Discord Community",
@@ -251,10 +458,16 @@
     "serverErrorTitle": "Server Error",
     "serverErrorDesc1": "A problem occurred",
     "serverErrorDesc2": "Please try again shortly.",
-    "serverErrorRefresh": "Refresh",
-    "serverErrorContactPrefix": "If this keeps happening"
+    "serverErrorRefresh": "Refresh"
   },
   "footer": {
+    "ticker": {
+      "address": "Server {{address}}",
+      "version": "SCUM {{version}}",
+      "mode": "{{mode}} · SINCE {{year}}",
+      "discord": "Check Discord notices"
+    },
+    "tickerLabel": "Server status summary",
     "about": "Galaxy Server",
     "aboutDesc": "Official information site for the Korean PVE SCUM community server.",
     "quickLinks": "Quick Links",
@@ -265,9 +478,10 @@
     "since": "Server Since: {{year}}",
     "game": "Game: SCUM (Gamepires)",
     "mode": "Play Mode: PVE",
+    "scumVersion": "SCUM Version: {{version}}",
     "copyright": "© {{year}} {{name}}. Built by {{creator}}",
     "verification": "Information basis: SCUM official material and Galaxy notices",
-    "lastUpdate": "Last Update: 2026-07-05",
+    "lastUpdate": "Last Update: {{date}}",
     "disclaimer": "This website is a fan guide for Galaxy Server. SCUM is a copyrighted game by Gamepires. All information is maintained as accurately as possible but may change with game updates."
   }
 }

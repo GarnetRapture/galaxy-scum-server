@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 120 920 400" role="img" aria-labelledby="title">
+  <title id="title">SCUM GALAXY</title>
+  <defs>
+    <filter id="textShadow" x="-18%" y="-24%" width="136%" height="148%">
+      <feDropShadow dx="0" dy="18" stdDeviation="11" flood-color="#000000" flood-opacity="1"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#000000" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g filter="url(#textShadow)" text-anchor="middle" font-family="'Arial Rounded MT Bold','Arial Black','Trebuchet MS',sans-serif" font-weight="900">
+    <text x="640" y="300" font-size="148" fill="#dcf857" stroke="#02030a" stroke-width="15" paint-order="stroke fill" letter-spacing="10">SCUM</text>
+    <text x="640" y="455" font-size="156" fill="#dcf857" stroke="#02030a" stroke-width="17" paint-order="stroke fill" letter-spacing="8">GALAXY</text>
+  </g>
+</svg>

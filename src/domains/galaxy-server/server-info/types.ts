@@ -2,60 +2,72 @@
  * 갤럭시 서버 정보 타입 정의
  */
 
-import type { VerifiableContentMeta } from "@/shared/types"
+import type { DangerLevel, LocalizedText, VerifiableContentMeta } from "@/shared/types"
 
-export type ServerRule = {
+export type ServerRuleGroup = {
   id: string
-  title: string
-  description: string
-  severity: "info" | "warning" | "critical"
-  meta: VerifiableContentMeta
+  category: LocalizedText
+  rules: LocalizedText[]
 }
 
 export type WelcomePack = {
-  id: string
-  title: string
-  description: string
-  items: string[]
-  requirementLevel?: number
+  description: LocalizedText
+  items: LocalizedText[]
   meta: VerifiableContentMeta
 }
 
 export type VehicleRentalPolicy = {
-  id: string
-  title: string
-  description: string
-  rentType: "free" | "paid" | "limited"
-  conditions: string[]
+  description: LocalizedText
+  process: LocalizedText
+  returnPolicy: LocalizedText
   meta: VerifiableContentMeta
 }
 
 export type NewbieCareProgram = {
-  id: string
-  title: string
-  description: string
-  duration: string
-  mentor?: string
-  benefits: string[]
+  description: LocalizedText
+  duration: LocalizedText
+  topics: LocalizedText[]
+  process: LocalizedText
   meta: VerifiableContentMeta
 }
+
+export type FarmingAreaLevel = "starter" | "beginner" | "intermediate" | "advanced" | "endgame"
 
 export type FarmingArea = {
   id: string
-  name: string
-  level: "beginner" | "intermediate" | "advanced" | "endgame"
-  description: string
-  lootTypes: string[]
-  location: string
-  danger: number
-  meta: VerifiableContentMeta
+  level: FarmingAreaLevel
+  locations: LocalizedText[]
+  description: LocalizedText
+  rewards: LocalizedText[]
+  recommendation: LocalizedText
+  danger: DangerLevel
+}
+
+export type DiscordChannel = {
+  id: string
+  name: LocalizedText
+  purpose: LocalizedText
+}
+
+export type JoinStep = {
+  id: string
+  title: LocalizedText
+  description: LocalizedText
+}
+
+export type NoticeContact = {
+  responsibilities: LocalizedText[]
+  contactMethod: LocalizedText
 }
 
 export type ServerInfoSection = {
-  profile: any
-  rules: ServerRule[]
   welcomePack: WelcomePack
   vehicleRental: VehicleRentalPolicy
   newbieCare: NewbieCareProgram
   farmingAreas: FarmingArea[]
+  discordChannels: DiscordChannel[]
+  notice: NoticeContact
+  joinProcess: JoinStep[]
+  ruleGroups: ServerRuleGroup[]
+  meta: VerifiableContentMeta
 }

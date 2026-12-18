@@ -1,56 +1,47 @@
 import { BookOpen, Gamepad2, MessageSquare, Package, Sparkles } from "lucide-react"
-import { GALAXY_SERVER } from "@/shared/types/constants"
+import { AnimatedList, type AnimatedListItem } from "@/components/motion"
+import { Alert, AlertDescription, AlertTitle, ExternalAnchor, InfoListCard, SectionHeading } from "@/components/ui"
 import { useLanguage } from "@/i18n"
+import { GALAXY_SERVER } from "@/shared/types/constants"
 
-const newcomerCards = [
-  { icon: BookOpen, titleKey: "survivalGuide", descKey: "survivalDesc" },
-  { icon: Package, titleKey: "welcomePack", descKey: "welcomePackDesc" },
-  { icon: Sparkles, titleKey: "newbieCare", descKey: "newbieCareDesc" },
+const NEWCOMER_CARDS = [
+  { icon: BookOpen, titleKey: "newcomer.survivalGuide", descKey: "newcomer.survivalDesc" },
+  { icon: Package, titleKey: "newcomer.welcomePack", descKey: "newcomer.welcomePackDesc" },
+  { icon: Sparkles, titleKey: "newcomer.newbieCare", descKey: "newcomer.newbieCareDesc" },
 ] as const
+
+const NEWCOMER_STEP_KEYS = ["newcomer.step1", "newcomer.step2", "newcomer.step3"] as const
 
 export function NewbieCtaSection() {
   const { t } = useLanguage()
 
+  const cards: AnimatedListItem[] = NEWCOMER_CARDS.map(({ icon, titleKey, descKey }) => ({
+    id: titleKey,
+    content: <InfoListCard icon={icon} title={t(titleKey)} description={t(descKey)} />,
+  }))
+
   return (
-    <section className="galaxy-panel newcomer-section">
-      <div className="galaxy-section-heading">
-        <Sparkles className="w-5 h-5" />
-        <div>
-          <span>{t("newcomer.kicker")}</span>
-          <h2>{t("newcomer.title")}</h2>
-        </div>
-      </div>
-
-      <p className="newcomer-section__lead">{t("newcomer.lead")}</p>
-
-      <div className="newcomer-section__grid">
-        {newcomerCards.map((card) => {
-          const Icon = card.icon
-          return (
-            <article className="galaxy-info-tile" key={card.titleKey}>
-              <Icon className="w-5 h-5" />
-              <h3>{t(`newcomer.${card.titleKey}`)}</h3>
-              <p>{t(`newcomer.${card.descKey}`)}</p>
-            </article>
-          )
-        })}
-      </div>
-
-      <div className="galaxy-callout">
-        <strong>
-          <Gamepad2 className="w-4 h-4" />
-          {t("newcomer.gameStart")}
-        </strong>
-        <ol className="newcomer-section__steps">
-          <li>{t("newcomer.step1")}</li>
-          <li>{t("newcomer.step2")}</li>
-          <li>{t("newcomer.step3")}</li>
-        </ol>
-        <a className="galaxy-inline-link" href={GALAXY_SERVER.DISCORD_URL} target="_blank" rel="noopener noreferrer">
-          <MessageSquare className="w-4 h-4" />
-          {t("newcomer.discordNewTab")}
-        </a>
-      </div>
+    <section className="flex flex-col gap-8">
+      <SectionHeading eyebrow={t("newcomer.kicker")} title={t("newcomer.title")} description={t("newcomer.lead")} icon={Sparkles} />
+      <AnimatedList items={cards} className="grid gap-4 md:grid-cols-3" />
+      <Alert tone="green">
+        <Gamepad2 aria-hidden />
+        <AlertTitle>{t("newcomer.gameStart")}</AlertTitle>
+        <AlertDescription>
+          <ol className="mt-2 grid list-inside list-decimal gap-1.5 marker:font-mono marker:text-neon-green">
+            {NEWCOMER_STEP_KEYS.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ol>
+          <ExternalAnchor
+            href={GALAXY_SERVER.DISCORD_URL}
+            className="mt-4 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-label text-neon hover:text-neon-violet"
+          >
+            <MessageSquare aria-hidden className="size-4" />
+            {t("newcomer.discordNewTab")}
+          </ExternalAnchor>
+        </AlertDescription>
+      </Alert>
     </section>
   )
 }

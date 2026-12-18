@@ -1,116 +1,142 @@
-/**
- * 실제 SCUM 게임 정보
- * 공식 게임 데이터 기반
- */
+import type { GameOverview } from "@/domains/scum/game/types"
+import { localized } from "@/shared/utils/localized"
+import { juneUpdate, SCUM_OFFICIAL_RELEASE_DATE, VERSION_CHECKED_AT } from "./current-version.data"
 
-export const scumGameInfo = {
-  title: 'SCUM',
-  developer: 'Gamepires',
-  publisher: 'Devolver Digital',
-  platform: 'PC (Steam)',
-  genre: '포스트 아포칼립틱 서바이벌',
-  releaseDate: '2018-08-29',
-  currentVersion: '1.3.1.0.125621',
-  updateName: 'INTO THE WILD',
-
-  description: 'SCUM은 하드코어 PvE 서바이벌 게임으로, 플레이어는 post-apocalyptic 세계에서 살아남기 위해 전략과 기술이 필요합니다. 실시간 생리 시뮬레이션, 상세한 캐릭터 커스터마이제이션, 광대한 오픈 월드를 제공합니다.',
-
+export const scumGameOverview: GameOverview = {
+  title: "SCUM",
+  developer: "Gamepires",
+  publisher: "Gamepires",
+  platform: localized("PC (Steam, Windows)", "PC (Steam, Windows)"),
+  genre: localized("오픈월드 생존", "Open-world survival"),
+  releaseDate: SCUM_OFFICIAL_RELEASE_DATE,
+  description: localized(
+    "SCUM은 깊이 있는 캐릭터 커스터마이징이 어떤 죄수가 될지를 정하는 오픈월드 생존 게임입니다. 적대적인 섬에서 루팅·제작·사냥·건설·전투로 버텨야 하며, 모든 선택이 운명을 바꿀 수 있습니다.",
+    "SCUM is an open-world survival game where deep character customisation decides the prisoner you become. Loot, craft, hunt, build and fight to outlast a hostile island where every choice can change your fate.",
+  ),
   coreMechanics: [
     {
-      name: '생존 시스템',
-      desc: '배고픔, 목마름, 피로, 건강 게이지 관리',
-      importance: '필수'
+      id: "survival",
+      name: localized("생존", "Survival"),
+      description: localized("배고픔, 목마름, 피로, 체력 게이지를 관리합니다.", "Manage hunger, thirst, fatigue and health."),
+      importance: "essential",
     },
     {
-      name: '신진대사 시스템',
-      desc: '칼로리, 단백질, 지방, 탄수화물 관리',
-      importance: '필수'
+      id: "metabolism",
+      name: localized("신진대사", "Metabolism"),
+      description: localized("칼로리, 단백질, 지방, 탄수화물을 관리합니다.", "Manage calories, protein, fat and carbohydrates."),
+      importance: "essential",
     },
     {
-      name: '질병 시스템',
-      desc: '감염, 독, 질병 치료 및 예방',
-      importance: '중요'
+      id: "illness",
+      name: localized("질병", "Illness"),
+      description: localized("감염, 독, 질병을 치료하고 예방합니다.", "Treat and prevent infection, poisoning and disease."),
+      importance: "important",
     },
     {
-      name: '스킬 시스템',
-      desc: '제작, 요리, 사냥, 낚시, 전투 등 17개 스킬',
-      importance: '중요'
+      id: "skills",
+      name: localized("스킬", "Skills"),
+      description: localized(
+        "Strength, Constitution, Dexterity, Intelligence 능력치에 속한 스킬이 해당 행동으로 성장합니다.",
+        "Skills under Strength, Constitution, Dexterity and Intelligence grow through the actions that use them.",
+      ),
+      importance: "important",
     },
     {
-      name: '기지 건설',
-      desc: '토지 소유, 건물 건설, 수비 시스템',
-      importance: '중요'
+      id: "base-building",
+      name: localized("기지 건설", "Base building"),
+      description: localized("영역을 확보하고 건물을 지어 방어합니다.", "Claim an area, build structures and defend them."),
+      importance: "important",
     },
     {
-      name: '차량 시스템',
-      desc: '차량 입수, 수리, 연료 관리',
-      importance: '선택'
-    }
+      id: "vehicles",
+      name: localized("차량", "Vehicles"),
+      description: localized("차량을 확보하고 수리하며 연료를 관리합니다.", "Acquire, repair and fuel vehicles."),
+      importance: "optional",
+    },
   ],
 
   locations: [
     {
-      name: '시작 지역 (비치)',
-      type: '뉴비 친화',
-      description: '해변 지역으로 초보자용 안전한 파밍 구역',
-      resources: ['물', '음식', '목재', '돌'],
-      difficulty: '낮음',
-      mobs: ['약한 좀비', '동물']
+      id: "beach",
+      name: localized("시작 지역 (해변)", "Starting area (beach)"),
+      tier: localized("뉴비 친화", "Newcomer friendly"),
+      description: localized("초보자에게 맞는 안전한 해변 파밍 구역", "A safe beach loot zone for newcomers"),
+      resources: [localized("물", "Water"), localized("음식", "Food"), localized("목재", "Wood"), localized("돌", "Stone")],
+      threats: [localized("약한 좀비", "Weak zombies"), localized("동물", "Animals")],
+      danger: 1,
     },
     {
-      name: '농장 지역',
-      type: '초급 파밍',
-      description: '농경지와 시골 건물이 있는 지역',
-      resources: ['곡물', '채소', '육류'],
-      difficulty: '낮음-중간',
-      mobs: ['좀비', '동물']
+      id: "farmland",
+      name: localized("농장 지역", "Farmland"),
+      tier: localized("초급 파밍", "Early looting"),
+      description: localized("농경지와 시골 건물이 있는 지역", "Fields and rural buildings"),
+      resources: [localized("곡물", "Grain"), localized("채소", "Vegetables"), localized("육류", "Meat")],
+      threats: [localized("좀비", "Zombies"), localized("동물", "Animals")],
+      danger: 2,
     },
     {
-      name: '도시 지역',
-      type: '중급 파밍',
-      description: '건물과 자동차, 고급 아이템이 많은 지역',
-      resources: ['전자제품', '총기', '탄약', '의약품'],
-      difficulty: '중간',
-      mobs: ['강한 좀비']
+      id: "city",
+      name: localized("도시 지역", "Cities"),
+      tier: localized("중급 파밍", "Mid-tier looting"),
+      description: localized("건물과 자동차, 좋은 아이템이 많은 지역", "Dense buildings, cars and better items"),
+      resources: [localized("전자제품", "Electronics"), localized("총기", "Firearms"), localized("탄약", "Ammo"), localized("의약품", "Medicine")],
+      threats: [localized("강한 좀비", "Stronger zombies")],
+      danger: 3,
     },
     {
-      name: '벙커 (폐쇄된 군사시설)',
-      type: '고급 파밍',
-      description: '지하 군사시설로 방사능, 높은 난이도',
-      resources: ['고급 무기', '탄약', '기술 장비'],
-      difficulty: '높음',
-      mobs: ['정예 좀비']
+      id: "bunker",
+      name: localized("벙커 (폐쇄된 군사 시설)", "Bunkers (sealed military sites)"),
+      tier: localized("고급 파밍", "High-tier looting"),
+      description: localized("방사능이 있는 높은 난이도의 지하 군사 시설", "High-difficulty underground military sites with radiation"),
+      resources: [localized("고급 무기", "High-tier weapons"), localized("탄약", "Ammo"), localized("기술 장비", "Tech gear")],
+      threats: [localized("정예 좀비", "Elite zombies")],
+      danger: 4,
     },
     {
-      name: '원전 (발전소)',
-      type: '엔드게임',
-      description: '방사능 구역, 최고 난이도의 파밍 지역',
-      resources: ['희귀 기술 부품'],
-      difficulty: '매우 높음',
-      mobs: ['방사능 좀비']
-    }
+      id: "power-plant",
+      name: localized("원전 (발전소)", "Nuclear power plant"),
+      tier: localized("엔드게임", "Endgame"),
+      description: localized("최고 난이도의 방사능 파밍 구역", "The hardest radiation loot zone"),
+      resources: [localized("희귀 기술 부품", "Rare tech parts")],
+      threats: [localized("방사능 좀비", "Irradiated zombies")],
+      danger: 5,
+    },
   ],
-
-  animalTypes: [
-    { name: '사슴', type: '초식동물', meat: '많음', rarity: '흔함' },
-    { name: '멧돼지', type: '잡식동물', meat: '많음', rarity: '흔함' },
-    { name: '토끼', type: '초식동물', meat: '적음', rarity: '많음' },
-    { name: '곰', type: '육식동물', meat: '매우많음', rarity: '드묾' },
-    { name: '늑대', type: '육식동물', meat: '많음', rarity: '드묾' }
-  ],
-
   weaponTypes: [
-    { category: '근접무기', examples: ['대검', '곡괭이', '도끼', '나이프'] },
-    { category: '원거리무기', examples: ['활', '석궁', '권총', '소총', '샷건'] },
-    { category: '폭발물', examples: ['수류탄', '휴대용 폭탄'] }
+    {
+      id: "melee",
+      category: localized("근접 무기", "Melee"),
+      examples: [localized("대검", "Greatsword"), localized("곡괭이", "Pickaxe"), localized("도끼", "Axe"), localized("나이프", "Knife")],
+    },
+    {
+      id: "ranged",
+      category: localized("원거리 무기", "Ranged"),
+      examples: [localized("활", "Bow"), localized("석궁", "Crossbow"), localized("권총", "Handgun"), localized("소총", "Rifle"), localized("샷건", "Shotgun")],
+    },
+    {
+      id: "explosives",
+      category: localized("폭발물", "Explosives"),
+      examples: [localized("수류탄", "Grenade"), localized("휴대용 폭탄", "Improvised explosive")],
+    },
   ],
-
-  buildingTypes: [
-    { name: '기초(Foundation)', level: 1, materials: '돌, 나무', purpose: '건설 시작' },
-    { name: '벽(Wall)', level: 1, materials: '나무, 돌', purpose: '보호' },
-    { name: '문(Door)', level: 1, materials: '나무, 철', purpose: '출입' },
-    { name: '침대(Bed)', level: 1, materials: '천, 나무', purpose: '저장 및 휴식' },
-    { name: '화로(Furnace)', level: 2, materials: '돌, 철', purpose: '제련' },
-    { name: '작업대(Workbench)', level: 2, materials: '나무, 철', purpose: '제작' }
-  ]
+  animals: [
+    localized("곰", "Bear"),
+    localized("멧돼지", "Boar"),
+    localized("닭", "Chicken"),
+    localized("사슴", "Deer"),
+    localized("당나귀", "Donkey"),
+    localized("염소", "Goat"),
+    localized("말", "Horse"),
+    localized("토끼", "Rabbit"),
+    localized("늑대", "Wolf"),
+  ],
+  meta: {
+    sourceIds: ["source-scum-steam-store", "source-scum-wiki-gg", juneUpdate.sourceId],
+    verificationStatus: "partial",
+    knowledgeScope: "official-game-system",
+    freshness: "patch-sensitive",
+    checkedAt: VERSION_CHECKED_AT,
+    reviewBefore: "2027-01-18T00:00:00Z",
+    reviewReason: localized("다음 SCUM 업데이트 이후 시스템 변경 여부 확인", "Check system changes after the next SCUM update"),
+  },
 }

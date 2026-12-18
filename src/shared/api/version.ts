@@ -3,9 +3,15 @@
  * src/data/current-version.data.ts의 데이터를 반환하는 레이어
  */
 
-import { currentVersion } from "@/data/current-version.data"
-import type { GameVersion } from "@/domains/scum/version/types"
+import { queryOptions } from "@tanstack/react-query"
+import { versionInfo } from "@/data/current-version.data"
+import type { VersionInfo } from "@/domains/scum/version/types"
 
-export async function getCurrentVersion(): Promise<GameVersion> {
-  return currentVersion
+export function getVersionInfo(): Promise<VersionInfo> {
+  return Promise.resolve(versionInfo)
 }
+
+export const versionInfoQuery = queryOptions({
+  queryKey: ["version-info"],
+  queryFn: getVersionInfo,
+})

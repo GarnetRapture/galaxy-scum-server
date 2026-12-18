@@ -1,5 +1,34 @@
-import type { GuideEntry } from "@/domains/scum/guides/types"
+import type { GuideEntry, GuideSearchFilter } from "@/domains/scum/guides/types"
+import type { LocaleCode, LocalizedText } from "@/shared/types"
 import { resolveAssetUrl } from "@/shared/utils/asset-url"
+import { localized } from "@/shared/utils/localized"
+import {
+  augustUpdate,
+  julyUpdate,
+  juneUpdate,
+  octoberUpdate,
+  serverSettingChanges,
+  VERSION_CHECKED_AT,
+} from "./current-version.data"
+import { steamNewsSourceId } from "./steam-news"
+
+const MASTER_HUNTER_HOTFIX_SOURCE_ID = steamNewsSourceId("1839676055885336")
+const NEXT_REVIEW_AT = "2027-01-18T00:00:00Z"
+
+function serverSettingsBody(locale: LocaleCode, title: string, galaxyHeading: string, galaxyNote: string): string {
+  const locations = [...new Set(serverSettingChanges.map((setting) => setting.location))]
+  const sections = locations.flatMap((location) => [
+    "",
+    `## ${location}`,
+    ...serverSettingChanges
+      .filter((setting) => setting.location === location)
+      .map((setting) => {
+        const range = setting.range === null ? "" : ` (${setting.range})`
+        return `- ${setting.label}: ${setting.value}${range} · ${setting.note[locale]}`
+      }),
+  ])
+  return [`# ${title}`, ...sections, "", `## ${galaxyHeading}`, galaxyNote].join("\n")
+}
 
 const guideImages = {
   start: { src: resolveAssetUrl("/assets/scum/guides/scum-hero-capsule.jpg"), alt: { ko: "SCUM 공식 히어로 캡슐 이미지", en: "Official SCUM hero capsule image" } },
@@ -284,7 +313,7 @@ The orange-circled red cabinets at Z3 pad 4 and D1 pad 4 are the standard 40-scr
     ],
     beginnerPriority: 2,
     relatedGuideIds: ["guide-003", "guide-012"],
-    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "server-local-policy", reviewBefore: "2026-08-05", reviewReason: "서버 파밍 설정 업데이트 확인" },
+    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "server-local-policy", reviewBefore: "2026-08-05", reviewReason: localized("서버 파밍 설정 업데이트 확인", "Check for server loot setting updates") },
   },
   {
     id: "guide-007",
@@ -371,40 +400,56 @@ Follow the rules: no katana use in abandoned bunkers, no M82 sentry farming, and
   {
     id: "guide-009",
     slug: "hunting-fishing-quest",
-    title: { ko: "사냥, 낚시, 1.0 기념 퀘스트", en: "Hunting, Fishing, and the 1.0 Anniversary Quest" },
+    title: { ko: "사냥, 낚시, Master Hunter", en: "Hunting, Fishing, and the Master Hunter" },
     category: "hunting",
     summary: {
-      ko: "Into the Wild 기준 자유 배회 동물, 트로피 물고기, Hunter 한정 퀘스트를 정리합니다.",
-      en: "Covers free-roaming wildlife, trophy fish, and the limited Hunter quest under Into the Wild.",
+      ko: "자유 배회 동물, 변이 동물과 Master Hunter 퀘스트, 확장된 낚시와 트로피 물고기를 정리합니다.",
+      en: "Covers free-roaming wildlife, mutant animals and Master Hunter quests, expanded fishing, and trophy fish.",
     },
     image: guideImages.library,
     body: {
-      ko: `# 사냥, 낚시, 1.0 기념 퀘스트
+      ko: `# 사냥, 낚시, Master Hunter
 
 ## 자유 배회 동물
-2026-06-30 Into the Wild 업데이트에서 랜드 동물이 오픈월드에 복귀했습니다. 동물은 생물군계, 시간, 거리, 시야, LoD 상태에 따라 등장하며 별도 사냥 미니게임이 아니라 실제 필드에서 추적합니다.
+2026-06-30 Into the Wild 업데이트로 육지 동물이 오픈월드에 돌아왔습니다. 동물은 생물군계 개체군과 시간대에 따라 존재하고, 거리·시야·플레이어 활동에 따라 활성 상태가 바뀌며, 사냥 미니게임 없이 필드에서 직접 추적합니다.
 
 ## 사냥 흐름
-능선, 숲 가장자리, 눈길, 발소리를 확인합니다. 사체는 다른 위험을 부를 수 있어 회수 후 빠르게 이동합니다.
+능선, 숲 가장자리, 눈길, 발소리를 확인합니다. 남겨 둔 사체는 근처 포식자를 끌어들일 수 있으니 회수한 뒤 빠르게 이동합니다. 10월 업데이트 이후 까마귀와 갈매기가 소음에 날아올라 위치를 드러낼 수 있습니다.
+
+## Master Hunter와 변이 동물
+- 7월 업데이트 이후 섬 특정 지역에 더 강한 변이 사슴·멧돼지·늑대가 나타나고, Hunter's Grotto의 Master Hunter가 상위 퀘스트를 줍니다.
+- 일반 Hunter 상인 퀘스트를 먼저 끝내지 않아도 Master Hunter 퀘스트를 받을 수 있습니다.
+- 8월 업데이트에서 Tier 3 변이 사냥과, 연구 시설의 변이 곰을 모두 처치하는 Tier 4 Apex Hunt가 추가됐습니다.
+- 10월 업데이트부터 변이 동물 재료로 새 의복을 만들 수 있습니다.
 
 ## 낚시와 트로피
-Carp, Tuna, Catfish, Pike, Dentex 트로피 물고기를 장식으로 제작할 수 있습니다. 낚시 스팟 활성 비율은 서버 설정에 영향을 받을 수 있습니다.
+- 10월 업데이트 이후 큰 물고기일수록 강하게 저항하고, HUD에서 줄 장력과 미끼 상태를 확인합니다.
+- 3단계 Fishing Quests와 서버 리더보드가 있습니다.
+- 일부 낚시 지점의 희귀 트로피 Carp, Tuna, Catfish, Pike, Dentex는 머리를 나무 판자와 날붙이로 벽걸이 장식으로 만듭니다.
 
-## 1.0 기념 Hunter 퀘스트
-2026년 7월 31일까지 진행되는 한정 사냥 퀘스트는 Hunter 상인에게서 시작합니다. 기간 한정 퀘스트이므로 서버 공지와 게임 내 상인 위치를 함께 확인합니다.`,
-      en: `# Hunting, Fishing, and the 1.0 Anniversary Quest
+## 종료된 1.0 기념 퀘스트
+Hunter 상인에게서 시작해 Carbon Hunter Ironpaw 무기 스킨 레시피를 주던 한정 퀘스트는 2026년 7월 31일에 끝났습니다.`,
+      en: `# Hunting, Fishing, and the Master Hunter
 
 ## Free-Roaming Wildlife
-The 2026-06-30 Into the Wild update brought land animals back to the open world. They appear based on biome, time, distance, visibility, and LoD state, and you track them in the actual field rather than through a separate hunting minigame.
+The 2026-06-30 Into the Wild update brought land animals back to the open world. They exist through biome populations and time of day, switch activity states by distance, visibility, and player activity, and you track them in the field with no hunting minigame.
 
 ## Hunting Flow
-Check ridgelines, treelines, snow trails, and footstep sounds. Carcasses can attract other dangers, so recover them and move on quickly.
+Check ridgelines, treelines, snow trails, and footstep sounds. A carcass left behind can draw nearby predators, so recover it and move on quickly. Since the October Update, crows and seagulls may take off at noise and give away your position.
+
+## Master Hunter and Mutant Animals
+- Since the July Update, tougher mutant deer, boar, and wolves appear in specific locations, and the Master Hunter at the Hunter's Grotto offers higher-tier quests.
+- Master Hunter quests no longer require completing a regular Hunter trader quest first.
+- The August Update added Tier 3 mutant hunts and Apex Hunt, a Tier 4 quest to eliminate every mutant bear in the research facility.
+- Since the October Update, new clothing can be crafted from mutant animal materials.
 
 ## Fishing and Trophies
-Carp, Tuna, Catfish, Pike, and Dentex can be crafted into trophy decorations. The active fishing spot ratio can be affected by server settings.
+- Since the October Update, bigger fish fight harder and the HUD shows line tension and bait condition.
+- Three tiers of Fishing Quests and a server leaderboard are available.
+- Rare trophy Carp, Tuna, Catfish, Pike, and Dentex from select spots yield a head that becomes a wall mount with a wooden plank and a sharp tool.
 
-## 1.0 Anniversary Hunter Quest
-The limited hunting quest running through July 31, 2026 starts at the Hunter trader. Since it's time-limited, check both the server notice and the in-game trader location.`,
+## Ended 1.0 Anniversary Quest
+The limited quest that started at the Hunter trader and rewarded the Carbon Hunter Ironpaw weapon skin recipe ended on July 31, 2026.`,
     },
     tags: [
       { ko: "사냥", en: "Hunting" },
@@ -414,7 +459,15 @@ The limited hunting quest running through July 31, 2026 starts at the Hunter tra
     ],
     beginnerPriority: 2,
     relatedGuideIds: ["guide-003", "guide-014"],
-    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "patch-dependent", reviewBefore: "2026-08-01", reviewReason: "기간 한정 퀘스트 종료 이후 업데이트 확인" },
+    meta: {
+      sourceIds: [juneUpdate.sourceId, julyUpdate.sourceId, MASTER_HUNTER_HOTFIX_SOURCE_ID, augustUpdate.sourceId, octoberUpdate.sourceId],
+      verificationStatus: "verified",
+      freshness: "patch-sensitive",
+      checkedAt: VERSION_CHECKED_AT,
+      knowledgeScope: "patch-dependent",
+      reviewBefore: NEXT_REVIEW_AT,
+      reviewReason: localized("다음 SCUM 업데이트의 사냥·낚시 변경 확인", "Check hunting and fishing changes in the next SCUM update"),
+    },
   },
   {
     id: "guide-010",
@@ -455,7 +508,7 @@ Structures outside your base, occupying loot zones, invading another player's ba
     ],
     beginnerPriority: 3,
     relatedGuideIds: ["guide-012", "guide-011"],
-    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "server-local-policy", reviewBefore: "2026-08-25", reviewReason: "건설 시스템 패치 이후 업데이트 확인" },
+    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "server-local-policy", reviewBefore: "2026-08-25", reviewReason: localized("건설 시스템 패치 이후 업데이트 확인", "Check for updates after building system patches") },
   },
   {
     id: "guide-011",
@@ -592,31 +645,23 @@ Follow this order: connect to the server, create your character, apply recommend
     title: { ko: "2026 서버 설정 변화", en: "2026 Server Setting Changes" },
     category: "serverSetting",
     summary: {
-      ko: "동물, 낚시 스팟, 방사능, 깃발, 묘비 관련 최신 서버 설정 변화를 설명합니다.",
-      en: "Explains the latest server setting changes for wildlife, fishing spots, radiation, flags, and tombstones.",
+      ko: "동물, 깃발, 묘비, Cloning Sickness, 연구 시설 키카드 관련 2026년 서버 설정 변화를 설명합니다.",
+      en: "Explains the 2026 server setting changes for wildlife, flags, tombstones, Cloning Sickness, and research facility keycards.",
     },
     image: guideImages.library,
     body: {
-      ko: `# 2026 서버 설정 변화
-
-## 동물 설정
-Into the Wild 업데이트는 동물 활성화, 전체 밀도, 비가상 동물 최대 수, 종별 표현 배율 같은 커스텀 서버 제어를 추가했습니다.
-
-## 낚시와 방사능
-High-Activity Fishing Spots 설정으로 활성 낚시 스팟 비율을 조정할 수 있습니다. 방사능 관련 설정은 원전 플레이와 보호 장비 운용에 영향을 줍니다.
-
-## 깃발과 묘비
-Maximum Flags Per Prisoner와 Tombstones Per Squad 설정이 추가되었습니다. 갤럭시에서는 기존 서버 규칙의 깃발 기준과 함께 확인해야 합니다.`,
-      en: `# 2026 Server Setting Changes
-
-## Wildlife Settings
-The Into the Wild update added custom server controls such as wildlife enablement, overall density, the max non-virtual animal count, and per-species representation multipliers.
-
-## Fishing and Radiation
-The High-Activity Fishing Spots setting adjusts the active fishing spot ratio. Radiation-related settings affect nuclear plant play and protective gear use.
-
-## Flags and Tombstones
-Maximum Flags Per Prisoner and Tombstones Per Squad settings were added. On Galaxy, cross-check these against the existing server flag rules.`,
+      ko: serverSettingsBody(
+        "ko",
+        "2026 서버 설정 변화",
+        "갤럭시 적용",
+        "갤럭시에서는 깃발 수와 동물 설정을 서버 공지의 깃발·건설 규칙과 함께 확인합니다.",
+      ),
+      en: serverSettingsBody(
+        "en",
+        "2026 Server Setting Changes",
+        "On Galaxy",
+        "On Galaxy, cross-check flag counts and wildlife settings against the flag and building rules in the server notices.",
+      ),
     },
     tags: [
       { ko: "서버 설정", en: "Server Settings" },
@@ -625,7 +670,15 @@ Maximum Flags Per Prisoner and Tombstones Per Squad settings were added. On Gala
     ],
     beginnerPriority: 3,
     relatedGuideIds: ["guide-009", "guide-012"],
-    meta: { ...checkedMeta, verificationStatus: "partial", knowledgeScope: "patch-dependent", reviewBefore: "2026-08-05", reviewReason: "차기 패치 설정 변경 여부 확인" },
+    meta: {
+      sourceIds: [...new Set(serverSettingChanges.flatMap((setting) => setting.sourceIds))],
+      verificationStatus: "verified",
+      freshness: "patch-sensitive",
+      checkedAt: VERSION_CHECKED_AT,
+      knowledgeScope: "patch-dependent",
+      reviewBefore: NEXT_REVIEW_AT,
+      reviewReason: localized("다음 SCUM 업데이트의 서버 설정 변경 확인", "Check server setting changes in the next SCUM update"),
+    },
   },
   {
     id: "guide-015",
@@ -674,6 +727,7 @@ The detailed list below shows the full mission text for each trader.`,
     ],
     beginnerPriority: 2,
     relatedGuideIds: ["guide-009", "guide-014"],
+    extension: "mission-board",
     meta: {
       sourceIds: ["source-scum-missions-pdf-local"],
       verificationStatus: "verified",
@@ -684,44 +738,34 @@ The detailed list below shows the full mission text for each trader.`,
   },
 ]
 
-function matchesLocalizedQuery(text: { ko: string; en: string }, query: string): boolean {
+function matchesLocalizedQuery(text: LocalizedText, query: string): boolean {
   return text.ko.toLowerCase().includes(query) || text.en.toLowerCase().includes(query)
 }
 
-export function getGuidesData(filters?: {
-  query?: string
-  category?: string
-  minPriority?: number
-  tags?: string[]
-}): GuideEntry[] {
-  let result = guidesData
+export function getGuidesData({ query, category, minPriority, tags }: GuideSearchFilter): GuideEntry[] {
+  const normalizedQuery = query?.trim().toLowerCase() ?? ""
 
-  if (filters?.query) {
-    const query = filters.query.toLowerCase()
-    result = result.filter(
-      (guide) =>
-        matchesLocalizedQuery(guide.title, query) ||
-        matchesLocalizedQuery(guide.summary, query) ||
-        matchesLocalizedQuery(guide.body, query) ||
-        guide.tags.some((tag) => matchesLocalizedQuery(tag, query))
-    )
-  }
-
-  if (filters?.category) {
-    result = result.filter((guide) => guide.category === filters.category)
-  }
-
-  if (filters?.minPriority) {
-    result = result.filter((guide) => guide.beginnerPriority <= filters.minPriority!)
-  }
-
-  if (filters?.tags && filters.tags.length > 0) {
-    result = result.filter((guide) =>
-      filters.tags!.some((tag) => guide.tags.some((guideTag) => guideTag.ko === tag || guideTag.en === tag))
-    )
-  }
-
-  return result
+  return guidesData.filter((guide) => {
+    if (
+      normalizedQuery.length > 0 &&
+      !matchesLocalizedQuery(guide.title, normalizedQuery) &&
+      !matchesLocalizedQuery(guide.summary, normalizedQuery) &&
+      !matchesLocalizedQuery(guide.body, normalizedQuery) &&
+      !guide.tags.some((tag) => matchesLocalizedQuery(tag, normalizedQuery))
+    ) {
+      return false
+    }
+    if (category !== undefined && guide.category !== category) {
+      return false
+    }
+    if (minPriority !== undefined && guide.beginnerPriority > minPriority) {
+      return false
+    }
+    if (tags !== undefined && tags.length > 0) {
+      return tags.some((tag) => guide.tags.some((guideTag) => guideTag.ko === tag || guideTag.en === tag))
+    }
+    return true
+  })
 }
 
 export function getGuideById(id: string): GuideEntry | undefined {

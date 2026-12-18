@@ -4,7 +4,6 @@ export const galaxyEvents: GalaxyServerEvent[] = [
   {
     id: "event-outlaw-2025-08-16",
     type: "special",
-    status: "ended",
     title: { ko: "황야의 무법자 이벤트", en: "Outlaws of the Wasteland Event" },
     description: {
       ko: "토요일 밤 9시에 진행된 참가 보상형 서버 이벤트입니다.",
@@ -30,7 +29,6 @@ export const galaxyEvents: GalaxyServerEvent[] = [
   {
     id: "event-mafia-squad-2025-11-24",
     type: "special",
-    status: "ended",
     title: { ko: "MAFIA 스쿼드 2주 이벤트", en: "MAFIA Squad 2-Week Event" },
     description: {
       ko: "MAFIA 스쿼드가 2주간 진행한 자유 참여형 서버 이벤트입니다. 상세 내용은 자유채팅방과 임시이벤트 방 기준입니다.",
@@ -55,11 +53,10 @@ export const galaxyEvents: GalaxyServerEvent[] = [
   {
     id: "event-discord-notice-current",
     type: "experience",
-    status: "live",
-    title: { ko: "디스코드 공지 기준 이벤트", en: "Event per Discord Notice" },
+    title: { ko: "디스코드 공지 경험치 이벤트", en: "Discord-announced experience event" },
     description: {
-      ko: "현재 진행 이벤트와 보상은 디스코드 공지 채널에서 확인합니다.",
-      en: "Check the Discord notice channel for the currently running event and its rewards.",
+      ko: "2026-07-05 확인 기준으로 디스코드 공지 채널에 안내된 경험치 이벤트입니다. 최신 이벤트와 보상은 디스코드 공지 채널에서 확인합니다.",
+      en: "The experience event announced in the Discord notice channel as of the 2026-07-05 check. Check the Discord notice channel for the latest events and rewards.",
     },
     schedule: {
       startDate: "2026-07-05",

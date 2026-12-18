@@ -1,110 +1,95 @@
 import { useState } from "react"
-import { Calendar, Circle, CircleDot, Gift } from "lucide-react"
-import { galaxyEvents } from "@/data/galaxy-events.data"
-import { GALAXY_SERVER } from "@/shared/types/constants"
+import { useQuery } from "@tanstack/react-query"
+import { CalendarX2 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+import { EventCard } from "@/components/features"
+import { EmptyState, MetricStrip, PageHeader, Section, SegmentedControl, Skeleton, type Metric, type SegmentedOption } from "@/components/ui"
+import {
+  GALAXY_EVENT_STATUSES,
+  GALAXY_EVENT_TYPES,
+  type GalaxyServerEventStatus,
+  type GalaxyServerEventType,
+} from "@/domains/galaxy-server/event/types"
+import { PageMeta } from "@/features/layout/PageMeta"
+import { DiscordCta } from "@/features/server-landing/DiscordCta"
 import { useLanguage } from "@/i18n"
-import { pickLocalizedText } from "@/data/galaxy-wiki-content.data"
-import type { GalaxyServerEventStatus, GalaxyServerEventType } from "@/domains/galaxy-server/event/types"
-import type { LocaleCode } from "@/domains/galaxy-server/content/types"
-import "@/styles/scum-authentic.css"
-import "@/App.css"
+import { galaxyEventsQuery } from "@/shared/api/galaxy-events"
+import { EASE_CYBER } from "@/shared/motion/tokens"
 
-const eventTypeKeyByType: Record<GalaxyServerEventType, string> = {
-  weekend: "weekendEvent",
-  special: "specialEvent",
-  experience: "experienceEvent",
-}
+type TypeFilter = "all" | GalaxyServerEventType
 
-const eventStatusKeyByStatus: Record<GalaxyServerEventStatus, string> = {
-  live: "live",
-  upcoming: "upcoming",
-  ended: "ended",
-}
+type StatusFilter = "all" | GalaxyServerEventStatus
+
+const TYPE_FILTERS: readonly TypeFilter[] = ["all", ...GALAXY_EVENT_TYPES]
+
+const STATUS_FILTERS: readonly StatusFilter[] = ["all", ...GALAXY_EVENT_STATUSES]
 
 export function EventsPage() {
-  const { t, language } = useLanguage()
-  const locale = language as LocaleCode
-  const [selectedType, setSelectedType] = useState<GalaxyServerEventType | null>(null)
-  const [selectedStatus, setSelectedStatus] = useState<GalaxyServerEventStatus | null>(null)
+  const { t, formatNumber } = useLanguage()
+  const { data: events, isPending, isError } = useQuery(galaxyEventsQuery)
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>("all")
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all")
 
-  const filteredEvents = galaxyEvents.filter((event) => {
-    if (selectedType && event.type !== selectedType) return false
-    if (selectedStatus && event.status !== selectedStatus) return false
-    return true
-  })
-
-  const typeFilterButtons: Array<{ label: string; value: GalaxyServerEventType | null }> = [
-    { label: t("events.all"), value: null },
-    { label: t(`events.${eventTypeKeyByType.weekend}`), value: "weekend" },
-    { label: t(`events.${eventTypeKeyByType.special}`), value: "special" },
-    { label: t(`events.${eventTypeKeyByType.experience}`), value: "experience" },
+  const scheduledEvents = events ?? []
+  const metrics: Metric[] = [
+    { id: "total", label: t("events.metrics.total"), value: scheduledEvents.length },
+    ...GALAXY_EVENT_STATUSES.map((status) => ({
+      id: status,
+      label: t(`events.status.${status}`),
+      value: scheduledEvents.filter((event) => event.status === status).length,
+    })),
   ]
+  const typeOptions: SegmentedOption<TypeFilter>[] = TYPE_FILTERS.map((value) => ({
+    value,
+    label: value === "all" ? t("events.all") : t(`events.type.${value}`),
+  }))
+  const statusOptions: SegmentedOption<StatusFilter>[] = STATUS_FILTERS.map((value) => ({
+    value,
+    label: value === "all" ? t("events.all") : t(`events.status.${value}`),
+  }))
+  const visibleEvents = scheduledEvents.filter(
+    (event) => (typeFilter === "all" || event.type === typeFilter) && (statusFilter === "all" || event.status === statusFilter),
+  )
 
   return (
-    <div className="galaxy-page">
-      <section className="galaxy-container galaxy-page-head">
-        <div className="galaxy-kicker">Galaxy Notice</div>
-        <h1>{t("events.title")}</h1>
-        <p>{t("events.subtitle")}</p>
-      </section>
-
-      <section className="galaxy-container event-filter-row">
-        {typeFilterButtons.map((button) => (
-          <button
-            key={button.label}
-            type="button"
-            onClick={() => setSelectedType(button.value)}
-            className={selectedType === button.value ? "scum-button event-filter-row__button--active" : "scum-button"}
-          >
-            {button.label}
-          </button>
-        ))}
-        {(["live", "upcoming", "ended"] as GalaxyServerEventStatus[]).map((status) => (
-          <button
-            key={status}
-            type="button"
-            onClick={() => setSelectedStatus(selectedStatus === status ? null : status)}
-            className={selectedStatus === status ? "scum-button event-filter-row__button--active" : "scum-button"}
-          >
-            {t(`events.${eventStatusKeyByStatus[status]}`)}
-          </button>
-        ))}
-      </section>
-
-      <section className="galaxy-container galaxy-notice-list">
-        {filteredEvents.map((event) => {
-          const StatusIcon = event.status === "live" ? CircleDot : Circle
-          return (
-            <article className={`galaxy-notice-card galaxy-notice-card--${event.status}`} key={event.id}>
-              <div className="galaxy-notice-card__meta">
-                <span>{t(`events.${eventTypeKeyByType[event.type]}`)}</span>
-                <span>{t("events.authorLabel", "Author: {{name}}", { name: GALAXY_SERVER.NOTICE_AUTHOR })}</span>
-                <strong>{t(`events.${eventStatusKeyByStatus[event.status]}`)}</strong>
-              </div>
-              <h2>{pickLocalizedText(event.title, locale)}</h2>
-              <p>{pickLocalizedText(event.description, locale)}</p>
-              <div className="event-card__facts">
-                <span>
-                  <Calendar className="w-4 h-4" />
-                  {event.schedule.startDate} ~ {event.schedule.endDate}
-                  {event.schedule.time ? ` ${event.schedule.time}` : ""}
-                </span>
-                {event.reward ? (
-                  <span>
-                    <Gift className="w-4 h-4" />
-                    {pickLocalizedText(event.reward, locale)}
-                  </span>
-                ) : null}
-                <span>
-                  <StatusIcon className="w-4 h-4" />
-                  {t(`events.${eventStatusKeyByStatus[event.status]}`)}
-                </span>
-              </div>
-            </article>
-          )
-        })}
-      </section>
-    </div>
+    <>
+      <PageMeta route="events" />
+      <PageHeader eyebrow={t("events.kicker")} title={t("events.title")} description={t("events.subtitle")} />
+      <Section>
+        <MetricStrip metrics={metrics} format={formatNumber} />
+        <div className="flex flex-wrap items-center gap-4">
+          <SegmentedControl value={typeFilter} options={typeOptions} onValueChange={setTypeFilter} label={t("events.typeFilterLabel")} />
+          <SegmentedControl value={statusFilter} options={statusOptions} onValueChange={setStatusFilter} label={t("events.statusFilterLabel")} />
+        </div>
+        {isPending ? (
+          <Skeleton className="h-72 w-full" />
+        ) : isError ? (
+          <EmptyState icon={CalendarX2} tone="danger" title={t("events.loadError")} description={t("events.discordHint")} />
+        ) : visibleEvents.length === 0 ? (
+          <EmptyState icon={CalendarX2} title={t("events.noEvents")} description={t("events.discordHint")} />
+        ) : (
+          <motion.div layout className="grid gap-5 md:grid-cols-2">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleEvents.map((event, index) => (
+                <motion.div
+                  key={event.id}
+                  layout
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.4, ease: EASE_CYBER }}
+                >
+                  <EventCard event={event} index={index} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </Section>
+      <Section className="pt-0">
+        <DiscordCta />
+      </Section>
+    </>
   )
 }
 

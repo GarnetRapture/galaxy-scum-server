@@ -3,11 +3,11 @@
  */
 
 import type {
-  ScumContentCategory,
   BeginnerPriority,
+  LocalizedText,
+  ScumContentCategory,
   VerifiableContentMeta,
 } from "@/shared/types"
-import type { LocalizedText } from "@/domains/galaxy-server/content/types"
 
 // ============================================================================
 // 가이드 엔트리
@@ -35,7 +35,10 @@ export type GuideEntry = {
 
   // 관계
   relatedGuideIds?: string[] // 관련 가이드 ID 목록 (최대 5개)
+  extension?: GuideExtension
 }
+
+export type GuideExtension = "mission-board"
 
 // ============================================================================
 // 가이드 검색 및 페이지네이션

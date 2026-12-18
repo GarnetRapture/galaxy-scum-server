@@ -1,22 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
+import { cn } from "@/shared/utils/cn"
 
-interface GlowBoxProps {
+export type GlowBoxProps = {
   children: ReactNode
   className?: string
 }
 
-export function GlowBox({ children, className = '' }: GlowBoxProps) {
-  return (
-    <div
-      className={`animate-glow ${className}`}
-      style={{
-        borderRadius: '8px',
-        padding: '16px',
-        backgroundColor: 'rgba(0, 217, 255, 0.05)',
-        border: '1px solid rgba(0, 217, 255, 0.2)',
-      }}
-    >
-      {children}
-    </div>
-  )
+export function GlowBox({ children, className }: GlowBoxProps) {
+  return <div className={cn("cy-border-glow cy-chamfer relative bg-panel-strong p-6 backdrop-blur-xl", className)}>{children}</div>
 }

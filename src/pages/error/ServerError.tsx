@@ -1,49 +1,37 @@
-/**
- * 500 서버 오류 페이지
- */
-
-import { useNavigate } from "react-router-dom"
-import { AlertTriangle, Home, RefreshCw } from "lucide-react"
-import { GALAXY_SERVER } from "@/shared/types/constants"
+import { Link } from "react-router-dom"
+import { Home, RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui"
+import { ErrorScreen } from "@/features/error/ErrorScreen"
+import { PageMeta } from "@/features/layout/PageMeta"
 import { useLanguage } from "@/i18n"
-import "@/App.css"
-import "@/styles/scum-authentic.css"
+import { ROUTES } from "@/shared/types/routes"
 
 export function ServerErrorPage() {
-  const navigate = useNavigate()
   const { t } = useLanguage()
 
-  const handleRefresh = () => {
-    window.location.reload()
-  }
-
   return (
-    <div className="galaxy-page error-page">
-      <div className="galaxy-container error-page__content">
-        <AlertTriangle className="error-page__icon" />
-        <h1>{t("errorPage.serverErrorTitle")}</h1>
-        <p>{t("errorPage.serverErrorDesc1")}</p>
-        <p>{t("errorPage.serverErrorDesc2")}</p>
-
-        <div className="error-page__actions">
-          <button onClick={handleRefresh} className="scum-button accent">
-            <RefreshCw className="w-5 h-5" />
-            {t("errorPage.serverErrorRefresh")}
-          </button>
-          <button onClick={() => navigate("/")} className="scum-button">
-            <Home className="w-5 h-5" />
-            {t("errorPage.notFoundBackHome")}
-          </button>
-        </div>
-
-        <p className="error-page__contact">
-          {t("errorPage.serverErrorContactPrefix")}{" "}
-          <a href={GALAXY_SERVER.DISCORD_URL} target="_blank" rel="noopener noreferrer">
-            {t("errorPage.contactDiscord")}
-          </a>
-        </p>
-      </div>
-    </div>
+    <>
+      <PageMeta route="serverError" />
+      <ErrorScreen
+        code="500"
+        title={t("errorPage.serverErrorTitle")}
+        description={`${t("errorPage.serverErrorDesc1")} ${t("errorPage.serverErrorDesc2")}`}
+        actions={
+          <>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              <RefreshCw aria-hidden />
+              {t("errorPage.serverErrorRefresh")}
+            </Button>
+            <Button asChild variant="outline">
+              <Link to={ROUTES.home.path}>
+                <Home aria-hidden />
+                {t("errorPage.notFoundBackHome")}
+              </Link>
+            </Button>
+          </>
+        }
+      />
+    </>
   )
 }
 

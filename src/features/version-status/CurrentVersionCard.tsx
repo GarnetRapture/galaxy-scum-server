@@ -1,123 +1,62 @@
-/**
- * 현재 버전 정보 카드 - 현대 다크테마 스타일
- */
-
 import { useQuery } from "@tanstack/react-query"
-import { getCurrentVersion } from "@/shared/api/version"
-import { VerificationBadge } from "./VerificationBadge"
-import { versionFeatures } from "@/data/current-version.data"
-import type { VersionFeature } from "@/domains/scum/version/types"
-import { VERIFICATION_STATUS_LABELS } from "@/shared/types"
+import { GlowBox } from "@/components/motion"
+import { Alert, AlertDescription, Badge, Readout, ReadoutList, Skeleton } from "@/components/ui"
 import { useLanguage } from "@/i18n"
-import { pickLocalizedText } from "@/data/galaxy-wiki-content.data"
-import type { LocaleCode } from "@/domains/galaxy-server/content/types"
-import "@/styles/scum-authentic.css"
+import { versionInfoQuery } from "@/shared/api/version"
+import { VerificationBadge } from "./VerificationBadge"
 
 export function CurrentVersionCard() {
-  const { t, language } = useLanguage()
-  const locale = language as LocaleCode
-  const {
-    data: version,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["current-version"],
-    queryFn: getCurrentVersion,
-  })
+  const { t, pick, formatDate, formatNumber } = useLanguage()
+  const { data, isPending, isError } = useQuery(versionInfoQuery)
 
-  if (isLoading) {
+  if (isPending) {
+    return <Skeleton className="h-[28rem] w-full" />
+  }
+
+  if (isError) {
     return (
-      <div className="scum-card" style={{ maxWidth: '600px' }}>
-        <div style={{ animation: 'pulse 2s infinite' }}>
-          <div style={{ height: '32px', backgroundColor: 'var(--scum-bg-tertiary)', borderRadius: '6px', marginBottom: '16px', width: '33%' }}></div>
-          <div style={{ height: '16px', backgroundColor: 'var(--scum-bg-tertiary)', borderRadius: '4px', marginBottom: '24px', width: '50%' }}></div>
-          <div style={{ display: 'space-y-3' }}>
-            <div style={{ height: '16px', backgroundColor: 'var(--scum-bg-tertiary)', borderRadius: '4px', marginBottom: '12px' }}></div>
-            <div style={{ height: '16px', backgroundColor: 'var(--scum-bg-tertiary)', borderRadius: '4px', marginBottom: '12px' }}></div>
-            <div style={{ height: '16px', backgroundColor: 'var(--scum-bg-tertiary)', borderRadius: '4px' }}></div>
-          </div>
-        </div>
-      </div>
+      <Alert tone="red">
+        <AlertDescription>{t("version.loadError")}</AlertDescription>
+      </Alert>
     )
   }
 
-  if (error || !version) {
-    return (
-      <div className="scum-card" style={{ maxWidth: '600px', borderColor: 'rgba(255, 23, 68, 0.3)', backgroundColor: 'rgba(255, 23, 68, 0.05)' }}>
-        <p style={{ color: 'var(--scum-red)', fontSize: '14px' }}>{t("version.loadError")}</p>
-      </div>
-    )
-  }
+  const { current, history } = data
 
   return (
-    <div className="scum-card" style={{ maxWidth: '600px' }}>
-      {/* 헤더 */}
-      <div style={{ borderBottom: '1px solid var(--scum-border)', paddingBottom: '16px', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-          <h2 className="scum-title" style={{ fontSize: '24px', marginBottom: 0 }}>{version.updateName}</h2>
-          <VerificationBadge status={version.meta.verificationStatus} size="lg" />
+    <GlowBox className="flex h-full flex-col gap-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <p className="font-mono text-eyebrow uppercase text-neon">{t("version.liveBuild")}</p>
+          <h3 className="font-display text-title font-bold uppercase text-ink">{current.updateName}</h3>
         </div>
-        <p style={{ fontSize: '13px', color: 'var(--scum-text-secondary)', margin: 0 }}>
-          v{version.versionNumber} · {version.releaseDate}
+        <VerificationBadge status={current.meta.verificationStatus} />
+      </div>
+      <p className="cy-neon-text font-mono text-3xl font-bold tabular-nums">v{current.versionNumber}</p>
+      <ReadoutList>
+        <Readout label={t("version.releaseDate")} value={formatDate(current.releaseDate)} />
+        <Readout
+          label={t("version.officialReleaseDate")}
+          value={current.officialReleaseDate === undefined ? t("common.notAvailable") : formatDate(current.officialReleaseDate)}
+        />
+        <Readout label={t("version.trackedPatches")} value={formatNumber(history.length)} mono />
+        <Readout label={t("version.lastChecked")} value={formatDate(current.meta.checkedAt)} />
+      </ReadoutList>
+      <div className="flex flex-col gap-3">
+        <p className="font-mono text-xs uppercase tracking-label text-ink-mute">
+          {t("version.featureCount", { count: formatNumber(current.features.length) })}
         </p>
-      </div>
-
-      {/* 기본 정보 */}
-      <div style={{ marginBottom: '24px' }}>
-        <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--scum-cyan)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{t("version.versionInfo")}</h3>
-        <dl style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', fontSize: '13px' }}>
-          <div>
-            <dt style={{ color: 'var(--scum-text-secondary)', fontSize: '12px', marginBottom: '4px' }}>{t("version.versionNumber")}</dt>
-            <dd style={{ fontFamily: 'monospace', color: 'var(--scum-text-primary)', margin: 0 }}>{version.versionNumber}</dd>
-          </div>
-          <div>
-            <dt style={{ color: 'var(--scum-text-secondary)', fontSize: '12px', marginBottom: '4px' }}>{t("version.releaseDate")}</dt>
-            <dd style={{ color: 'var(--scum-text-primary)', margin: 0 }}>{version.releaseDate}</dd>
-          </div>
-          <div>
-            <dt style={{ color: 'var(--scum-text-secondary)', fontSize: '12px', marginBottom: '4px' }}>{t("version.officialReleaseDate")}</dt>
-            <dd style={{ color: 'var(--scum-text-primary)', margin: 0 }}>{version.officialReleaseDate || "—"}</dd>
-          </div>
-          <div>
-            <dt style={{ color: 'var(--scum-text-secondary)', fontSize: '12px', marginBottom: '4px' }}>{t("version.verificationStatus")}</dt>
-            <dd style={{ color: 'var(--scum-text-primary)', margin: 0, textTransform: 'capitalize' }}>
-              {pickLocalizedText(VERIFICATION_STATUS_LABELS[version.meta.verificationStatus], locale)}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      {/* 구분선 */}
-      <div className="scum-divider"></div>
-
-      {/* 기능 목록 */}
-      <div>
-        <h3 style={{ fontSize: '13px', fontWeight: 600, color: 'var(--scum-cyan)', marginBottom: '12px', marginTop: '16px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-          {t("version.featureCount", undefined, { count: versionFeatures.length })}
-        </h3>
-        <div style={{ display: 'space-y-3' }}>
-          {versionFeatures.map((feature: VersionFeature) => (
-            <div key={feature.id} className="scum-card" style={{ marginBottom: '12px', padding: '12px' }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <h4 style={{ fontWeight: 600, color: 'var(--scum-text-primary)', margin: 0, fontSize: '14px' }}>{pickLocalizedText(feature.title, locale)}</h4>
-                  <VerificationBadge status={feature.status} size="sm" />
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--scum-text-secondary)', margin: 0 }}>{pickLocalizedText(feature.description, locale)}</p>
-              </div>
-            </div>
+        <ul className="flex flex-wrap gap-2">
+          {current.features.map((feature) => (
+            <li key={feature.en}>
+              <Badge tone="violet">{pick(feature)}</Badge>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-
-      {/* 푸터 */}
-      <div style={{ borderTop: '1px solid var(--scum-border)', paddingTop: '12px', marginTop: '16px', fontSize: '12px', color: 'var(--scum-text-muted)' }}>
-        <p>
-          {t("version.lastCheckedLine", undefined, { date: new Date(version.meta.checkedAt).toLocaleDateString(locale === "ko" ? "ko-KR" : "en-US") })}
-          {version.meta.reviewBefore &&
-            t("version.reviewByLine", undefined, { date: new Date(version.meta.reviewBefore).toLocaleDateString(locale === "ko" ? "ko-KR" : "en-US") })}
-        </p>
-      </div>
-    </div>
+      {current.meta.reviewBefore === undefined ? null : (
+        <p className="mt-auto font-mono text-xs text-ink-mute">{t("version.reviewByLine", { date: formatDate(current.meta.reviewBefore) })}</p>
+      )}
+    </GlowBox>
   )
 }

@@ -1,39 +1,66 @@
-/**
- * 라우트 정의
- */
-
-import { HashRouter, Routes, Route } from "react-router-dom"
+import { lazy, Suspense } from "react"
+import { HashRouter, Route, Routes, useLocation } from "react-router-dom"
+import { AnimatePresence } from "motion/react"
+import { PageTransition } from "@/components/motion"
+import { Spinner } from "@/components/ui"
 import { ErrorBoundary } from "@/features/error/ErrorBoundary"
-import { LanguageProvider } from "@/i18n"
 import { Layout } from "@/features/layout/Layout"
-import App from "@/App"
-import GuidesPage from "@/pages/guides"
-import GuideDetailPage from "@/pages/guides/detail"
-import ServerInfoPage from "@/pages/server-info"
-import BeginnerPage from "@/pages/beginner"
-import EventsPage from "@/pages/events"
-import WikiPage from "@/pages/wiki"
-import NotFoundPage from "@/pages/error/NotFound"
+import { LanguageProvider, useLanguage } from "@/i18n"
+import { ROUTES } from "@/shared/types/routes"
+
+const HomePage = lazy(() => import("@/pages/home"))
+const GuidesPage = lazy(() => import("@/pages/guides"))
+const GuideDetailPage = lazy(() => import("@/pages/guides/detail"))
+const WikiPage = lazy(() => import("@/pages/wiki"))
+const ServerInfoPage = lazy(() => import("@/pages/server-info"))
+const BeginnerPage = lazy(() => import("@/pages/beginner"))
+const EventsPage = lazy(() => import("@/pages/events"))
+const ServerErrorPage = lazy(() => import("@/pages/error/ServerError"))
+const NotFoundPage = lazy(() => import("@/pages/error/NotFound"))
+
+function RouteFallback() {
+  const { t } = useLanguage()
+  return (
+    <div className="flex min-h-dvh items-center justify-center">
+      <Spinner size="lg" label={t("common.loading")} />
+    </div>
+  )
+}
+
+function AnimatedRoutes() {
+  const location = useLocation()
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <PageTransition key={location.pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes location={location}>
+            <Route path={ROUTES.home.path} element={<HomePage />} />
+            <Route path={ROUTES.guides.path} element={<GuidesPage />} />
+            <Route path={ROUTES.guideDetail.path} element={<GuideDetailPage />} />
+            <Route path={ROUTES.wiki.path} element={<WikiPage />} />
+            <Route path={ROUTES.serverInfo.path} element={<ServerInfoPage />} />
+            <Route path={ROUTES.beginner.path} element={<BeginnerPage />} />
+            <Route path={ROUTES.events.path} element={<EventsPage />} />
+            <Route path={ROUTES.serverError.path} element={<ServerErrorPage />} />
+            <Route path={ROUTES.notFound.path} element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </PageTransition>
+    </AnimatePresence>
+  )
+}
 
 export function Router() {
   return (
-    <ErrorBoundary>
-      <HashRouter>
-        <LanguageProvider>
+    <HashRouter>
+      <LanguageProvider>
+        <ErrorBoundary>
           <Layout>
-            <Routes>
-              <Route path="/" element={<App />} />
-              <Route path="/guides" element={<GuidesPage />} />
-              <Route path="/guides/:guideId" element={<GuideDetailPage />} />
-              <Route path="/wiki" element={<WikiPage />} />
-              <Route path="/server-info" element={<ServerInfoPage />} />
-              <Route path="/beginner" element={<BeginnerPage />} />
-              <Route path="/events" element={<EventsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <AnimatedRoutes />
           </Layout>
-        </LanguageProvider>
-      </HashRouter>
-    </ErrorBoundary>
+        </ErrorBoundary>
+      </LanguageProvider>
+    </HashRouter>
   )
 }

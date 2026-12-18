@@ -1,234 +1,156 @@
-import { useParams, useNavigate, Link } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
+import { ArrowLeft, BookOpenText, CalendarClock, FileWarning, Link2 } from "lucide-react"
+import { GuideBody, GuideCard, MissionBoard, SourceList } from "@/components/features"
 import {
-  ArrowLeft,
-  Calendar,
-  BookOpen,
-  ChevronRight,
-} from "lucide-react"
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  EmptyState,
+  HeaderMedia,
+  PageHeader,
+  Readout,
+  ReadoutList,
+  Section,
+  SectionHeading,
+  Tag,
+} from "@/components/ui"
+import type { GuideEntry } from "@/domains/scum/guides/types"
+import { PageMeta } from "@/features/layout/PageMeta"
 import { GuideDetailSkeleton } from "@/features/loading/LoadingSkeleton"
-import { getGuideDetail, getRelatedGuides } from "@/shared/api/guides"
-import { CATEGORY_LABELS, PRIORITY_LABELS, FRESHNESS_LABELS, KNOWLEDGE_SCOPE_LABELS } from "@/shared/types"
-import { getCategoryIcon } from "@/shared/constants/icons"
-import { scumMissionRefreshNotes, scumMissionSource, scumMissionTraderSections } from "@/data/scum-missions.data"
+import { VerificationBadge } from "@/features/version-status/VerificationBadge"
 import { useLanguage } from "@/i18n"
-import { pickLocalizedText } from "@/data/galaxy-wiki-content.data"
-import type { LocaleCode } from "@/domains/galaxy-server/content/types"
-import "@/App.css"
-import "@/styles/scum-authentic.css"
+import { guideDetailQuery, relatedGuidesQuery } from "@/shared/api/guides"
+import { getCategoryIcon } from "@/shared/constants/icons"
+import { CATEGORY_LABELS, FRESHNESS_LABELS, KNOWLEDGE_SCOPE_LABELS, PRIORITY_LABELS } from "@/shared/types"
+import { PRIORITY_TONES } from "@/shared/types/constants"
+import { ROUTES } from "@/shared/types/routes"
 
-export function GuideDetailPage() {
-  const { t, language } = useLanguage()
-  const locale = language as LocaleCode
-  const { guideId } = useParams<{ guideId: string }>()
-  const navigate = useNavigate()
+function RelatedGuides({ guide }: { guide: GuideEntry }) {
+  const { t } = useLanguage()
+  const { data: related, isSuccess } = useQuery(relatedGuidesQuery(guide))
 
-  const {
-    data: guide,
-    isLoading: guideLoading,
-    error: guideError,
-  } = useQuery({
-    queryKey: ["guide", guideId],
-    queryFn: () => getGuideDetail(guideId!),
-    enabled: !!guideId,
-  })
-
-  const { data: relatedGuides = [] } = useQuery({
-    queryKey: ["relatedGuides", guideId],
-    queryFn: () => getRelatedGuides(guideId!, 3),
-    enabled: !!guideId && !!guide,
-  })
-
-  if (guideLoading) {
-    return (
-      <div className="galaxy-page">
-        <main className="galaxy-container guide-detail-page">
-          <GuideDetailSkeleton />
-        </main>
-      </div>
-    )
+  if (!isSuccess || related.length === 0) {
+    return null
   }
 
-  if (guideError || !guide) {
-    return (
-      <div className="galaxy-page">
-        <main className="galaxy-container guide-detail-page">
-          <button
-            onClick={() => navigate("/guides")}
-            className="scum-button"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {t("guides.backToList")}
-          </button>
-          <div className="galaxy-panel guide-empty-state guide-empty-state--danger">
-            <h1>{t("guides.notFound")}</h1>
-            <p>{t("guides.notFoundDesc", "The requested guide address is not in the current list.")}</p>
-          </div>
-        </main>
+  return (
+    <Section>
+      <SectionHeading eyebrow={t("guides.relatedKicker")} title={t("guides.relatedGuides")} icon={Link2} />
+      <div className="grid gap-4">
+        {related.map((relatedGuide, index) => (
+          <GuideCard key={relatedGuide.id} guide={relatedGuide} index={index} />
+        ))}
       </div>
+    </Section>
+  )
+}
+
+function BackToGuides() {
+  const { t } = useLanguage()
+  return (
+    <Button asChild variant="ghost" size="sm" className="self-start">
+      <Link to={ROUTES.guides.path}>
+        <ArrowLeft aria-hidden />
+        {t("guides.backToList")}
+      </Link>
+    </Button>
+  )
+}
+
+export function GuideDetailPage() {
+  const { t, pick, formatDate } = useLanguage()
+  const { guideId = "" } = useParams()
+  const { data: guide, isPending, isError } = useQuery(guideDetailQuery(guideId))
+
+  if (isPending) {
+    return <GuideDetailSkeleton />
+  }
+
+  if (isError || guide === null) {
+    return (
+      <>
+        <PageMeta route="guideDetail" />
+        <Section className="pt-36">
+          <BackToGuides />
+          <EmptyState icon={FileWarning} tone="danger" title={t("guides.notFound")} description={t("guides.notFoundDesc")} />
+        </Section>
+      </>
     )
   }
 
   const CategoryIcon = getCategoryIcon(guide.category)
 
   return (
-    <div className="galaxy-page">
-      <main className="galaxy-container guide-detail-page">
-        <button
-          onClick={() => navigate("/guides")}
-          className="scum-button"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t("guides.backToList")}
-        </button>
+    <>
+      <PageMeta route="guideDetail" title={pick(guide.title)} />
+      <PageHeader
+        eyebrow={t("guides.detailKicker", { id: guide.id })}
+        title={pick(guide.title)}
+        description={pick(guide.summary)}
+        media={<HeaderMedia src={guide.image.src} alt={pick(guide.image.alt)} />}
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <BackToGuides />
+          <Badge tone="muted">
+            <CategoryIcon aria-hidden />
+            {pick(CATEGORY_LABELS[guide.category])}
+          </Badge>
+          <Badge tone={PRIORITY_TONES[guide.beginnerPriority]}>
+            {t("guides.priorityLabel", { priority: pick(PRIORITY_LABELS[guide.beginnerPriority]) })}
+          </Badge>
+          <VerificationBadge status={guide.meta.verificationStatus} />
+        </div>
+      </PageHeader>
 
-        <article className="galaxy-panel guide-detail-hero">
-          <img className="guide-detail__image" src={guide.image.src} alt={pickLocalizedText(guide.image.alt, locale)} />
-          <div className="guide-detail-hero__content">
-            <div>
-              <span className="galaxy-kicker">Guide Detail</span>
-              <h1>{pickLocalizedText(guide.title, locale)}</h1>
-              <p>{pickLocalizedText(guide.summary, locale)}</p>
-            </div>
-            <div className="guide-detail-hero__badges">
-              <span className="scum-badge">
-                <CategoryIcon className="w-4 h-4" />
-                {pickLocalizedText(CATEGORY_LABELS[guide.category], locale)}
-              </span>
-              <span className="scum-badge success">
-                {t("guides.priorityLabel", undefined, { priority: pickLocalizedText(PRIORITY_LABELS[guide.beginnerPriority], locale) })}
-              </span>
-              <span className="scum-badge">
-                <Calendar className="w-4 h-4" />
-                {new Date(guide.meta.checkedAt).toLocaleDateString(locale === "ko" ? "ko-KR" : "en-US")}
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <section className="galaxy-panel guide-detail-body">
-          {pickLocalizedText(guide.body, locale)}
-        </section>
-
-        {guide.id === "guide-015" ? (
-          <section className="mission-guide">
-            <div className="galaxy-panel">
-              <div className="galaxy-section-heading">
-                <BookOpen className="w-5 h-5" />
-                <div>
-                  <span>{scumMissionSource.fileName}</span>
-                  <h2>{t("guides.missionSectionTitle")}</h2>
-                </div>
-              </div>
-              <div className="mission-guide__summary">
-                <strong>{t("guides.traderCount", undefined, { count: scumMissionSource.traderCount })}</strong>
-                <strong>{t("guides.missionLineCount", undefined, { count: scumMissionSource.missionLineCount })}</strong>
-                <strong>{t("guides.extractedAt", undefined, { date: scumMissionSource.extractedAt })}</strong>
-              </div>
-              <ul className="mission-guide__notes">
-                {scumMissionRefreshNotes.map((note) => (
-                  <li key={pickLocalizedText(note, locale)}>{pickLocalizedText(note, locale)}</li>
-                ))}
-              </ul>
-            </div>
-
-            {scumMissionTraderSections.map((section) => (
-              <article className="galaxy-panel mission-trader" key={section.id}>
-                <div className="galaxy-section-heading">
-                  <BookOpen className="w-5 h-5" />
-                  <div>
-                    <span>{t("guides.missionsCount", undefined, { count: section.missions.length })}</span>
-                    <h2>{section.traderName}</h2>
-                  </div>
-                </div>
-                <ol className="mission-trader__list">
-                  {section.missions.map((mission, index) => (
-                    <li key={`${section.id}-${index}`}>{pickLocalizedText(mission, locale)}</li>
-                  ))}
-                </ol>
-              </article>
+      <Section className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="flex min-w-0 flex-col gap-8">
+          <Card surface="strong">
+            <CardContent className="gap-6 p-8">
+              <p className="flex items-center gap-2 font-mono text-eyebrow uppercase text-neon">
+                <BookOpenText aria-hidden className="size-4" />
+                {t("guides.bodyLabel")}
+              </p>
+              <GuideBody body={pick(guide.body)} />
+            </CardContent>
+          </Card>
+          {guide.extension === "mission-board" ? <MissionBoard /> : null}
+          <div className="flex flex-wrap gap-2">
+            {guide.tags.map((tag) => (
+              <Tag key={tag.en}>{pick(tag)}</Tag>
             ))}
-          </section>
-        ) : null}
-
-        <div className="guide-detail-tags">
-          {guide.tags.map((tag) => (
-            <span key={tag.ko} className="scum-badge">
-              #{pickLocalizedText(tag, locale)}
-            </span>
-          ))}
+          </div>
         </div>
 
-        <section className="galaxy-panel guide-detail-meta">
-          <div className="galaxy-section-heading">
-            <BookOpen className="w-5 h-5" />
-            <div>
-              <span>Guide Information</span>
-              <h2>{t("guides.guideInfo")}</h2>
-            </div>
-          </div>
-          <dl className="guide-detail-meta__grid">
-            <div>
-              <dt>{t("guides.lastCheckedLabel")}</dt>
-              <dd>
-                {new Date(guide.meta.checkedAt).toLocaleDateString(locale === "ko" ? "ko-KR" : "en-US")}
-              </dd>
-            </div>
-            <div>
-              <dt>{t("guides.freshness")}</dt>
-              <dd>{pickLocalizedText(FRESHNESS_LABELS[guide.meta.freshness], locale)}</dd>
-            </div>
-            <div>
-              <dt>{t("guides.knowledgeScope")}</dt>
-              <dd>{pickLocalizedText(KNOWLEDGE_SCOPE_LABELS[guide.meta.knowledgeScope], locale)}</dd>
-            </div>
-            <div>
-              <dt>{t("guides.source")}</dt>
-              <dd>{guide.meta.sourceIds.join(", ")}</dd>
-            </div>
-          </dl>
+        <Card className="lg:sticky lg:top-28">
+          <CardContent className="gap-6">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-label text-ink">{t("guides.guideInfo")}</h2>
+            <ReadoutList className="sm:grid-cols-1">
+              <Readout label={t("guides.lastCheckedLabel")} value={formatDate(guide.meta.checkedAt)} />
+              <Readout label={t("guides.freshness")} value={pick(FRESHNESS_LABELS[guide.meta.freshness])} />
+              <Readout label={t("guides.knowledgeScope")} value={pick(KNOWLEDGE_SCOPE_LABELS[guide.meta.knowledgeScope])} />
+            </ReadoutList>
+            {guide.meta.reviewBefore === undefined ? null : (
+              <Alert tone="orange">
+                <CalendarClock aria-hidden />
+                <AlertTitle>{t("guides.reviewRecommended")}</AlertTitle>
+                <AlertDescription>
+                  {t("guides.reviewRecommendedNote", { date: formatDate(guide.meta.reviewBefore) })}
+                  {guide.meta.reviewReason === undefined ? null : ` ${pick(guide.meta.reviewReason)}`}
+                </AlertDescription>
+              </Alert>
+            )}
+            <SourceList sourceIds={guide.meta.sourceIds} detailed />
+          </CardContent>
+        </Card>
+      </Section>
 
-          {guide.meta.reviewBefore && (
-            <div className="guide-detail-meta__notice">
-              <p>
-                {t("guides.reviewRecommendedNote", undefined, {
-                  date: new Date(guide.meta.reviewBefore).toLocaleDateString(locale === "ko" ? "ko-KR" : "en-US"),
-                })}
-                {guide.meta.reviewReason && ` (${guide.meta.reviewReason})`}
-              </p>
-            </div>
-          )}
-        </section>
-
-        {relatedGuides.length > 0 && (
-          <section className="guide-related">
-            <div className="galaxy-section-heading">
-              <BookOpen className="w-5 h-5" />
-              <div>
-                <span>Related Guides</span>
-                <h2>{t("guides.relatedGuides")}</h2>
-              </div>
-            </div>
-            <div className="guide-related__grid">
-              {relatedGuides.map((related) => (
-                <Link
-                  key={related.id}
-                  to={`/guides/${related.id}`}
-                  className="galaxy-info-tile guide-related-card"
-                >
-                  <h3>{pickLocalizedText(related.title, locale)}</h3>
-                  <p>{pickLocalizedText(related.summary, locale)}</p>
-                  <span>
-                    {t("guides.viewMore")}
-                    <ChevronRight className="w-3 h-3" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </main>
-    </div>
+      <RelatedGuides guide={guide} />
+    </>
   )
 }
 

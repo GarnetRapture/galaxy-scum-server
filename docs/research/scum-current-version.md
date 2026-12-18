@@ -1,46 +1,45 @@
 # SCUM 현재 버전 정보
 
-이 문서는 SCUM 1.3.1.0.125621 (INTO THE WILD) 업데이트의 **프론트엔드 직결용 데이터 참고서**입니다. 각 정보는 출처 ID와 확인 상태를 기록하여 신뢰성을 추적합니다.
+이 문서는 2026년 6월 Into the Wild 업데이트부터 2026년 12월 크리스마스 업데이트(1.3.6.4.182282)까지의 SCUM 패치를 정리한 **프론트엔드 직결용 데이터 참고서**입니다. 업데이트별 기능 설명과 서버 설정의 원본은 `src/data/current-version.data.ts`이며, 이 문서는 그 데이터의 출처와 확인 범위를 기록합니다.
 
 ---
 
 ## 섹션 1: 공개 확인 테이블
 
-현재 게임 버전의 기본 정보. 모두 Tier 2 (Steam 공식) 출처로 확인됨.
+현재 라이브 버전의 기본 정보입니다. 패치 원문은 Steam News API(앱 ID `513710`), 게임 기본 정보는 Steam 스토어 API(`appdetails?appids=513710`)에서 확인했습니다.
 
 | 항목 | 값 | 출처 ID | 확인상태 |
 |------|-----|--------|---------|
-| 버전 번호 | 1.3.1.0.125621 | source-scum-steam-news-2026-06-30 | verified |
-| 업데이트명 | SCUM: INTO THE WILD - June Update | source-scum-steam-news-2026-06-30 | verified |
-| 업데이트 출시일 | 2026-06-30 | source-scum-steam-news-2026-06-30 | verified |
+| 버전 번호 | 1.3.6.4.182282 | source-steam-news-1851095567568875 | verified |
+| 업데이트명 | SCUM - Christmas Update | source-steam-news-1851095567568875 | verified |
+| 업데이트 배포일 | 2026-12-02 | source-steam-news-1851095567568875 | verified |
 | 정식 출시일 | 2025-06-17 | source-scum-steam-store | verified |
 | 개발사 | Gamepires | source-scum-steam-store | verified |
 | 퍼블리셔 | Gamepires | source-scum-steam-store | verified |
 
 **출처 신뢰도**:
-- `source-scum-steam-news-2026-06-30`: Steam 공식 뉴스 — Tier 2
+- `source-steam-news-<gid>`: Steam 공식 뉴스 원문 — Tier 2 (버전 기록에서 파생해 `src/data/source-registry.data.ts`에 등록)
 - `source-scum-steam-store`: Steam 스토어 페이지 — Tier 2
 
 ---
 
-## 섹션 2: 최신 업데이트 기능 테이블 (INTO THE WILD)
+## 섹션 2: 2026년 업데이트 테이블
 
-**출처**: `source-scum-steam-news-2026-06-30` (Steam News, Tier 2)
+**출처**: Steam News API 원문 (Tier 2). 업데이트 7건과 핫픽스 13건, 모두 20건을 `versionHistory`에 최신순으로 기록합니다.
 
-| # | 기능명 | 설명 | 확인상태 | 관련 도메인 | 기획 도메인 |
-|---|-------|------|---------|-----------|-----------|
-| 1 | 랜드 동물 추가 | 새로운 야생동물 종류 추가, 자유로운 배회 행동 패턴 | partial | hunting, enemies | `domains/scum/enemies/`, `domains/scum/hunting/` |
-| 2 | 오픈월드 사냥 | 동물 서버 컨트롤 추가 (서버 문의 설정 가능) | verified | server-settings | `domains/scum/server-settings/` |
-| 3 | 1.0 퀘스트 | SCUM 1.0 기념 특별 퀘스트 시스템 | partial | quest (신규) | `domains/scum/quest/` |
-| 4 | 트로피 물고기 | 낚시 획득 물고기를 기지 벽에 전시 장식 | partial | fishing, base-building | `domains/scum/fishing/`, `domains/scum/base-building/` |
-| 5 | 즉흥 요리 | 새로운 요리 조합 및 임시 조리 레시피 추가 | partial | cooking | `domains/scum/cooking/` |
-| 6 | 커스텀 묘비 | 기지 내 커스터마이징 가능한 묘비 장식 추가 | verified | base-building | `domains/scum/base-building/` |
-| 7 | 신규 설정 | INTO THE WILD 관련 새 서버 옵션 추가 | needs-review | server-settings | `domains/scum/server-settings/` |
-| 8 | QoL 개선 | 게임 삶의 질 개선 사항 여러 건 | needs-review | general | 각 도메인별 |
+| 버전 | 업데이트명 | 배포일 | 핵심 변경 | 출처 ID |
+|------|-----------|--------|----------|---------|
+| 1.3.6.4.182282 | SCUM - Christmas Update | 2026-12-02 | 크리스마스 이벤트 복귀, Spirit of Christmas | source-steam-news-1851095567568875 |
+| 1.3.6.0.177121 | SCUM - November Update | 2026-11-11 | 문신 시스템 개편, 컨트롤러 지원, 포토 모드 무료 개방, Linux·Steam Deck 멀티플레이 | source-steam-news-1849192144179278 |
+| 1.3.5.0.172191 | SCUM - Halloween Update | 2026-10-28 | 핼러윈 한정 퀘스트, 기지 장식 보상, 공식 서버 부분 초기화 | source-steam-news-1847920302231342 |
+| 1.3.4.0.160241 | SCUM: INTO THE WILD - October Update | 2026-10-05 | 낚시 확장, 까마귀·갈매기 복귀, 변이 동물 의복, Into the Wild 시즌 마무리 | source-steam-news-1845383656393545 |
+| 1.3.3.0.144566 | SCUM: INTO THE WILD - August Update | 2026-08-25 | TEC1 Research Facility, 10분 퍼지, Apex Hunt, 음식 효과 개편, Cloning Sickness | source-steam-news-1841579228678472 |
+| 1.3.2.0.134527 | SCUM: INTO THE WILD - July Update | 2026-07-20 | TEC1 Conditioning Facility 튜토리얼, Master Hunter와 변이 동물, 공식 서버 최대 80명 | source-steam-news-1838407329265744 |
+| 1.3.1.0.125621 | SCUM: INTO THE WILD - June Update | 2026-06-30 | 자유 배회 육지 동물, 1.0 기념 퀘스트(7월 31일 종료), 트로피 물고기, 즉흥 요리, 커스텀 묘비 | source-steam-news-1836506165562633 |
 
 **추가 정보**:
-- 버그 수정: 패치노트 세부 사항 필요 (needs-review)
-- 개발 상태: **Live** (1.3.1.0.125621)
+- 핫픽스 13건의 수정 사항은 `versionHistory`의 각 핫픽스 항목에 출처 ID와 함께 기록합니다.
+- 개발 상태: **Live** (1.3.6.4.182282)
 
 ---
 
@@ -267,8 +266,8 @@ Phase 2 데이터 작성에 필요한 항목들. 우선순위 1-3은 실제 조�
 | 옵션명 | 범위 | 기본값 | 설명 | 데이터 완성도 |
 |--------|------|--------|------|----------|
 | scum.AreAnimalsAllowedInWorld | Boolean | True | 월드 내 동물 생성 활성화/비활성화 | ★★★★★ |
-| scum.AnimalGlobalDensityMultiplier | 0–25 | 1.0 | 전체 동물 개체수 밀도 조절 | ★★★★★ |
-| scum.MaxNonVirtualAnimalsInWorld | 0–2,500 | 800 | 동시 활성 동물 최대 개수 | ★★★★★ |
+| scum.AnimalGlobalDensityMultiplier | 0–25 | 0.5 (1.3.1.1 핫픽스에서 1.0 → 0.5) | 전체 동물 개체수 밀도 조절 | ★★★★★ |
+| scum.MaxNonVirtualAnimalsInWorld | 0–2,500 | 500 (1.3.1.1 핫픽스에서 800 → 500) | 동시 활성 동물 최대 개수 | ★★★★★ |
 | scum.[Species]PrevalenceMultiplier | 0–100 | 1.0 | 개별 종 생성률 조절 (9개 종) | ★★★★★ |
 | scum.[Species]MaxHealthMultiplier | 0.01–100 | 1.0 | 개별 종 체력 배수 조절 | ★★★★★ |
 | scum.TurretsAttackAnimals | Boolean | False | 포탑 동물 공격 여부 | ★★★★★ |
@@ -322,13 +321,14 @@ Phase 2 데이터 작성에 필요한 항목들. 우선순위 1-3은 실제 조�
 
 | 항목 | 상태 | 출처 | 마지막 확인 |
 |------|------|------|-----------|
-| 버전 번호 | verified | Tier 2 (Steam News) | 2026-07-05 |
-| 업데이트명 | verified | Tier 2 (Steam News) | 2026-07-05 |
-| 출시 날짜 | verified | Tier 2 (Steam News) | 2026-07-05 |
-| 개발사/퍼블리셔 | verified | Tier 2 (Steam Store) | 2026-07-05 |
-| 공식 정식 출시일 | verified | Tier 2 (Steam Store) | 2026-07-05 |
+| 버전 번호 (1.3.6.4.182282) | verified | Tier 2 (Steam News) | 2026-12-18 |
+| 업데이트명 | verified | Tier 2 (Steam News) | 2026-12-18 |
+| 배포 날짜 | verified | Tier 2 (Steam News) | 2026-12-18 |
+| 개발사/퍼블리셔 (Gamepires/Gamepires) | verified | Tier 2 (Steam Store API) | 2026-12-18 |
+| 공식 정식 출시일 (2025-06-17) | verified | Tier 2 (Steam Store API) | 2026-12-18 |
 | 핵심 게임 루프 | verified | Tier 2 (Steam) | 2026-07-05 |
-| INTO THE WILD 기능 존재 확인 | verified | Tier 2 (Steam News) | 2026-07-05 |
+| 2026년 업데이트 7건·핫픽스 13건 기능 | verified | Tier 2 (Steam News) | 2026-12-18 |
+| 8월 서버 설정 (Cloning Sickness, 연구 시설 키카드) | verified | Tier 2 (Steam News) | 2026-12-18 |
 
 ---
 
@@ -343,17 +343,11 @@ Phase 2 데이터 작성에 필요한 항목들. 우선순위 1-3은 실제 조�
 | `src/domains/scum/version/types.ts` | GameVersion 타입 정의 |
 | `src/shared/types/index.ts` | VerifiableContentMeta 타입 정의 |
 
-## 다음 단계
+## 구현 상태
 
-**Phase 2 기획 (즉시)**:
-1. 섹션 6 우선순위 1-3 항목 조사 및 확인
-2. 각 기능별 구체적 데이터 수집 (동물 종류, 레시피, 퀘스트)
-3. source ID 확정 및 sourceIds 필드에 등록
-
-**Phase 3 구현**:
-1. `src/data/current-version.data.ts` 작성 (GameVersion 인스턴스)
-2. API 엔드포인트 구현 (`/api/version/current`)
-3. 프론트엔드 컴포넌트 (버전 배지, 기능 카드)
+- `src/data/current-version.data.ts`: `versionHistory` 20건, `serverSettingChanges` 10건, `currentVersion`, `versionKnowledge`
+- `src/shared/api/version.ts`: `versionInfoQuery`
+- 화면: 홈의 `CurrentVersionCard`, 서버 정보의 `ServerSettingsTable`과 `PatchTimeline`
 
 **정기 유지 관리**:
 - 월 1회: Steam News 재확인 (새 패치)

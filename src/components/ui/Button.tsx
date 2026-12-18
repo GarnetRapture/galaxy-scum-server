@@ -1,49 +1,58 @@
-import React from "react"
+import type { ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { Slot } from "radix-ui"
 import { cn } from "@/shared/utils/cn"
+import { Spinner } from "./Spinner"
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md border font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--scum-cyan)] disabled:pointer-events-none disabled:opacity-50",
+export const buttonVariants = cva(
+  "cy-chamfer cy-chamfer-sm cy-sweep relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap font-display text-sm font-semibold uppercase tracking-label transition-[background-color,color,translate] duration-300 ease-cyber outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neon-yellow active:translate-y-px disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "border-[rgba(0,217,255,0.35)] bg-[rgba(0,217,255,0.12)] text-[var(--scum-cyan)] hover:bg-[rgba(0,217,255,0.18)]",
-        secondary: "border-[var(--scum-border)] bg-[rgba(255,255,255,0.04)] text-[var(--scum-text-primary)] hover:bg-[rgba(255,255,255,0.08)]",
-        outline: "border-[var(--scum-border)] bg-transparent text-[var(--scum-text-primary)] hover:border-[rgba(0,217,255,0.35)] hover:bg-[rgba(0,217,255,0.08)]",
-        ghost: "border-transparent bg-transparent text-[var(--scum-text-secondary)] hover:bg-[rgba(255,255,255,0.06)] hover:text-[var(--scum-text-primary)]",
-        danger: "border-[rgba(255,23,68,0.35)] bg-[rgba(255,23,68,0.12)] text-[var(--scum-red)] hover:bg-[rgba(255,23,68,0.18)]",
-        success: "border-[rgba(0,255,136,0.35)] bg-[rgba(0,255,136,0.12)] text-[var(--scum-green)] hover:bg-[rgba(0,255,136,0.18)]",
+        primary: "bg-neon text-void hover:bg-neon-yellow",
+        accent: "bg-neon-violet text-void hover:bg-neon",
+        outline: "bg-panel text-neon ring-1 ring-inset ring-line-strong backdrop-blur-md hover:bg-neon hover:text-void",
+        ghost: "bg-transparent text-ink-dim hover:bg-neon/10 hover:text-neon",
+        danger: "bg-neon-red/12 text-neon-red ring-1 ring-inset ring-neon-red hover:bg-neon-red hover:text-void",
+        success: "bg-neon-green/12 text-neon-green ring-1 ring-inset ring-neon-green hover:bg-neon-green hover:text-void",
+        link: "[clip-path:none] h-auto bg-transparent px-0 text-neon underline-offset-4 hover:text-neon-violet hover:underline",
       },
       size: {
-        sm: "min-h-9 px-3 py-1.5 text-sm",
-        md: "min-h-10 px-4 py-2 text-sm",
-        lg: "min-h-12 px-6 py-3 text-base",
+        sm: "h-10 px-4 text-xs",
+        md: "h-12 px-6",
+        lg: "h-14 px-8 text-base",
+        icon: "size-10 p-0",
       },
     },
+    compoundVariants: [{ variant: "link", className: "h-auto px-0" }],
     defaultVariants: {
-      variant: "default",
+      variant: "outline",
       size: "md",
     },
-  }
+  },
 )
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  isLoading?: boolean
-}
+export type ButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+    isLoading?: boolean
+  }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, isLoading, children, disabled, ...props }, ref) => (
-    <button
-      className={cn(buttonVariants({ variant, size, className }))}
-      disabled={disabled || isLoading}
-      ref={ref}
-      {...props}
-    >
-      {isLoading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
+export function Button({ className, variant, size, asChild = false, isLoading = false, disabled, children, ...props }: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size }), className)
+
+  if (asChild) {
+    return (
+      <Slot.Root data-slot="button" className={classes} {...props}>
+        {children}
+      </Slot.Root>
+    )
+  }
+
+  return (
+    <button data-slot="button" className={classes} disabled={disabled === true || isLoading} aria-busy={isLoading} {...props}>
+      {isLoading ? <Spinner size="sm" /> : null}
       {children}
     </button>
   )
-)
-Button.displayName = "Button"
+}

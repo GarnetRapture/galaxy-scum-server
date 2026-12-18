@@ -2,8 +2,7 @@
  * SCUM 게임 버전 타입 정의
  */
 
-import type { VerifiableContentMeta } from "@/shared/types"
-import type { LocalizedText } from "@/domains/galaxy-server/content/types"
+import type { LocalizedText, VerifiableContentMeta } from "@/shared/types"
 
 // ============================================================================
 // 게임 버전 정보
@@ -23,8 +22,11 @@ export type GameVersion = {
 
 export type VersionInfo = {
   current: GameVersion
-  previous?: GameVersion[]
+  history: VersionChangelog[]
+  serverSettings: ServerSettingChange[]
 }
+
+export type UpdateKind = "major" | "minor" | "hotfix"
 
 // ============================================================================
 // 버전별 기능 정보
@@ -42,6 +44,23 @@ export type VersionFeature = {
 
 export type VersionChangelog = {
   versionId: string
+  versionNumber: string
+  updateName: string
+  kind: UpdateKind
+  publishedAt: string
+  newsGid: string
+  sourceId: string
   features: VersionFeature[]
-  publishedAt: string // ISO 8601
+}
+
+export type ServerSettingChange = {
+  id: string
+  label: string
+  variable: string | null
+  value: string
+  range: string | null
+  location: string
+  introducedIn: string
+  note: LocalizedText
+  sourceIds: string[]
 }

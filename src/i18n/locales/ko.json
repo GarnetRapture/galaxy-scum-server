@@ -1,28 +1,136 @@
 {
   "site": {
     "title": "갤럭시 서버",
-    "subtitle": "[KOR_PVE] SCUM 공식 서버 · Since 2021",
-    "description": "고인물과 뉴비가 함께하는 포스트 아포칼립틱 PVE 커뮤니티 서버"
+    "subtitle": "[KOR_PVE] SCUM PVE 커뮤니티 서버 · Since 2021",
+    "description": "고인물과 뉴비가 함께하는 포스트 아포칼립틱 PVE 커뮤니티 서버",
+    "documentTitle": "{{page}} · 갤럭시 서버",
+    "logoAlt": "SCUM GALAXY 로고"
   },
-  "nav": {
-    "home": "홈",
-    "guides": "가이드",
-    "wiki": "SCUM 위키",
-    "beginner": "신규 유저",
-    "serverInfo": "서버 정보",
-    "events": "이벤트"
+  "routes": {
+    "home": {
+      "label": "홈",
+      "title": "홈",
+      "description": "한국 PVE 갤럭시 서버의 최신 SCUM 패치, 추천 스탯, 서버 규칙을 한 화면에서 확인합니다."
+    },
+    "guides": {
+      "label": "가이드",
+      "title": "게임 가이드",
+      "description": "SCUM 시스템, 갤럭시 서버 규칙, 퀘스트, 초보 루트를 같은 기준으로 탐색합니다."
+    },
+    "wiki": {
+      "label": "SCUM 위키",
+      "title": "SCUM 위키 허브",
+      "description": "SCUM Wiki의 핵심 문서 발췌, 게임 개요, 문서·카테고리·이미지 목록을 앱 안에서 바로 읽습니다."
+    },
+    "guideDetail": {
+      "label": "가이드 상세",
+      "title": "가이드 상세",
+      "description": "SCUM 가이드 본문과 출처, 관련 가이드를 확인합니다."
+    },
+    "serverInfo": {
+      "label": "서버 정보",
+      "title": "갤럭시 서버 정보",
+      "description": "갤럭시 서버의 운영 규칙, 신규 지원, 파밍 지역, 최신 SCUM 서버 설정 변화를 확인합니다."
+    },
+    "beginner": {
+      "label": "신규 유저",
+      "title": "신규 유저 가이드",
+      "description": "게임 시작부터 고급 콘텐츠까지 단계별 생존 루트와 갤럭시 서버 팁을 따라갑니다."
+    },
+    "events": {
+      "label": "이벤트",
+      "title": "갤럭시 서버 이벤트",
+      "description": "디스코드 공지로 안내된 갤럭시 서버 이벤트의 일정, 보상, 진행 상태를 확인합니다."
+    },
+    "notFound": {
+      "label": "페이지 없음",
+      "title": "페이지를 찾을 수 없습니다",
+      "description": "요청한 페이지가 존재하지 않습니다."
+    },
+    "serverError": {
+      "label": "서버 오류",
+      "title": "서버 오류",
+      "description": "일시적인 문제가 발생했습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "language": {
+    "ko": "한국어",
+    "en": "English"
   },
   "header": {
+    "homeLabel": "갤럭시 서버 홈",
+    "mainNavigation": "주요 메뉴",
+    "language": "언어",
+    "menu": "메뉴",
+    "commandPalette": "빠른 검색",
+    "shortcut": "Ctrl K",
     "themeToggle": "테마 전환"
   },
+  "nav": {
+    "dockLabel": "빠른 이동"
+  },
+  "menu": {
+    "kicker": "탐색"
+  },
+  "command": {
+    "label": "빠른 검색",
+    "placeholder": "페이지, 가이드, 위키 검색",
+    "empty": "검색 결과가 없습니다",
+    "hint": "↑↓ 이동 · Enter 열기 · Esc 닫기",
+    "groups": {
+      "pages": "페이지",
+      "guides": "가이드",
+      "wiki": "위키"
+    }
+  },
+  "common": {
+    "discord": "디스코드",
+    "close": "닫기",
+    "copy": "복사",
+    "copied": "복사했습니다",
+    "copyFailed": "복사하지 못했습니다",
+    "serverAddress": "서버 주소",
+    "loading": "불러오는 중입니다",
+    "notAvailable": "해당 없음",
+    "clearSearch": "검색어 지우기",
+    "removeFilter": "필터 제거",
+    "dangerLevel": "위험도 {{level}}/{{max}}",
+    "previousPage": "이전 페이지",
+    "nextPage": "다음 페이지",
+    "pageNumber": "{{page}}페이지"
+  },
+  "boot": {
+    "title": "갤럭시 터미널 부팅",
+    "handshake": "{{address}} 서버와 연결을 확인합니다",
+    "sync": "SCUM {{version}} 데이터를 동기화합니다",
+    "rules": "갤럭시 규칙 {{count}}개를 불러왔습니다",
+    "ready": "접속 준비가 끝났습니다",
+    "skip": "건너뛰기"
+  },
+  "sources": {
+    "label": "출처",
+    "checkedAt": "확인일 {{date}}"
+  },
   "home": {
-    "kicker": "KOR_PVE · Galaxy · SCUM 1.3.1",
+    "kicker": "KOR_PVE · Galaxy · SCUM {{version}}",
     "title": "Galaxy PVE Server",
     "description": "한국 PVE 갤럭시 서버 신규·복귀 유저를 위한 SCUM 위키형 플레이북입니다. 서버 검색에 필요한 영문 Galaxy 표기를 유지하고, 최신 패치·추천 스탯·서버 규칙을 한 흐름으로 제공합니다.",
     "startGuide": "초보자 시작",
     "serverRules": "서버 규칙",
     "serverIp": "서버 접속 IP",
-    "discordNewTab": "디스코드 새창 연결",
+    "scrollCue": "스크롤해서 은하로 진입",
+    "featuresLabel": "서버 특징",
+    "highlightsKicker": "패치 하이라이트",
+    "highlightsTitle": "2026 SCUM 업데이트 흐름",
+    "metrics": {
+      "rules": "서버 규칙",
+      "guides": "가이드",
+      "patches": "추적 중인 패치",
+      "missions": "상인 미션 항목"
+    },
+    "latestUpdateTitle": "최신 SCUM 업데이트",
+    "latestUpdateDescription": "Steam 공식 뉴스 원문으로 확인한 현재 라이브 빌드와 주요 변경 사항입니다.",
+    "viewPatchHistory": "패치 기록 보기",
     "currentInfoBasis": "현재 자료 기준",
     "recommendedStart": "추천 시작값",
     "recommendedStartTitle": "처음은 힘3 · 콘3 · 덱스3 · 인트3",
@@ -35,19 +143,16 @@
     "viewAllRules": "전체 규칙 보기"
   },
   "hero": {
-    "title": "갤럭시 서버",
     "pveOnly": "PVE 전용",
     "welcomePack": "웰컴팩",
     "beginnerGuide": "뉴비 가이드",
     "weekendEvents": "주말 이벤트",
-    "experienceEvent": "경험치 이벤트 진행 중",
-    "viewGuides": "가이드 보기",
+    "experienceEvent": "경험치 이벤트",
     "joinDiscord": "디스코드 참가"
   },
   "newcomer": {
     "kicker": "New Player",
     "title": "신규 유저를 위한 안내",
-    "subtitle": "SCUM 입문자와 갤럭시 서버 신입을 위한 필수 정보",
     "lead": "SCUM에 처음 입문하거나 갤럭시 서버에 새로 온 플레이어가 첫 생존 루프를 놓치지 않도록 구성한 시작 안내입니다.",
     "survivalGuide": "생존 가이드",
     "survivalDesc": "캐릭터 생성, 물과 음식 확보, 첫 피난처 확보까지 단계별로 확인합니다.",
@@ -62,19 +167,29 @@
     "discordNewTab": "디스코드 새창 연결"
   },
   "version": {
-    "title": "SCUM 최신 버전",
-    "subtitle": "INTO THE WILD 업데이트의 주요 기능과 자료 상태",
     "loadError": "버전 정보를 불러올 수 없습니다.",
-    "versionInfo": "버전 정보",
-    "versionNumber": "버전 번호",
-    "releaseDate": "출시일",
+    "liveBuild": "라이브 빌드",
+    "releaseDate": "배포일",
     "officialReleaseDate": "정식 출시일",
-    "verificationStatus": "자료 상태",
-    "latestFeatures": "최신 업데이트 기능",
+    "trackedPatches": "추적 중인 패치",
     "featureCount": "최신 업데이트 기능 ({{count}}개)",
     "lastChecked": "마지막 확인",
-    "lastCheckedLine": "마지막 확인: {{date}}",
-    "reviewByLine": " · 업데이트 확인: {{date}}"
+    "reviewByLine": " · 업데이트 확인: {{date}}",
+    "filterLabel": "업데이트 종류 필터",
+    "filter": {
+      "all": "전체",
+      "major": "대규모 업데이트",
+      "minor": "소규모 업데이트",
+      "hotfix": "핫픽스"
+    }
+  },
+  "serverSettings": {
+    "caption": "2026년 SCUM 업데이트로 추가된 커스텀 서버 설정과 현재 기본값",
+    "setting": "설정",
+    "value": "현재 값",
+    "range": "범위",
+    "location": "설정 위치",
+    "introducedIn": "도입 버전"
   },
   "guides": {
     "kicker": "SCUM Guide Library",
@@ -92,103 +207,155 @@
     "noResults": "검색 결과가 없습니다",
     "noResultsWithFilter": "필터를 조정해 다시 시도해주세요.",
     "noResultsNoFilter": "검색어 또는 카테고리를 선택해보세요.",
-    "adjustFilters": "필터를 조정해 다시 시도해주세요",
     "clearFilters": "필터 초기화",
+    "allPriorities": "전체",
+    "groups": {
+      "BEGINNER": "입문",
+      "RESOURCE_MANAGEMENT": "자원 관리",
+      "PRODUCTIVITY": "생산·전투",
+      "BASE_AND_MOVEMENT": "기지·이동",
+      "LOCATION_AND_DANGER": "지역·위험",
+      "METAGAME": "메타 콘텐츠",
+      "GALAXY_SERVER": "갤럭시 서버"
+    },
+    "loadError": "가이드를 불러올 수 없습니다.",
     "backToList": "가이드로 돌아가기",
     "notFound": "가이드를 찾을 수 없습니다.",
+    "notFoundDesc": "주소를 확인하거나 가이드 목록에서 다시 찾아 주세요.",
+    "detailKicker": "GUIDE // {{id}}",
+    "bodyLabel": "가이드 본문",
     "priorityLabel": "우선순위: {{priority}}",
     "guideInfo": "가이드 정보",
-    "verificationStatus": "자료 상태",
     "freshness": "신선도",
     "knowledgeScope": "지식 범위",
     "reviewRecommended": "업데이트 확인 권장",
     "reviewRecommendedNote": "{{date}} 이전에 업데이트 여부를 확인해야 합니다.",
-    "source": "출처",
-    "sourceLabel": "출처:",
     "lastCheckedLabel": "마지막 확인",
     "missionSectionTitle": "상인별 전체 미션",
-    "traderCount": "{{count}}개 상인",
-    "missionLineCount": "{{count}}개 미션 원문 항목",
+    "traderCount": "상인 {{count}}명",
+    "missionLineCount": "미션 원문 {{count}}줄",
     "extractedAt": "추출일: {{date}}",
-    "missionsCount": "{{count}} Missions",
-    "relatedGuides": "관련 가이드",
-    "viewMore": "보기"
+    "relatedKicker": "함께 읽기",
+    "relatedGuides": "관련 가이드"
   },
   "beginner": {
+    "kicker": "Galaxy PVE · Beginner",
     "title": "신규 유저 가이드",
-    "subtitle": "캐릭터 생성, 추천 스탯, 갤럭시 서버 규칙, 첫 파밍 루틴을 실제 플레이 순서대로 정리했습니다.",
+    "subtitle": "게임 시작부터 고급 콘텐츠까지, 최신 SCUM 패치와 갤럭시 서버 규칙을 반영한 생존 루트를 실제 플레이 순서대로 정리했습니다.",
+    "routeKicker": "온보딩 루트",
+    "routeTitle": "단계별 생존 루트",
+    "reset": "진행 초기화",
+    "loadError": "신규 유저 가이드를 불러올 수 없습니다.",
+    "stepNavLabel": "온보딩 단계",
+    "stepLabel": "{{step}}단계 · {{duration}}",
     "progress": "진행도",
-    "step": "단계",
+    "progressCount": "{{current}} / {{total}}",
+    "completedCount": "{{total}}단계 중 {{completed}}단계 완료",
+    "completedBadge": "완료",
     "objectives": "목표",
-    "tips": "팁",
-    "galaxyTips": "갤럭시 서버 기준",
-    "checklist": "체크리스트",
+    "galaxyTipsKicker": "갤럭시 전용",
+    "galaxyTips": "갤럭시 서버 팁",
     "complete": "단계 완료",
     "next": "다음 단계",
     "statSectionKicker": "캐릭터 생성",
     "statSectionTitle": "초보 추천 스탯 상세",
-    "progressCount": "{{current}} / {{total}}",
     "toastStepDoneTitle": "{{step}} 완료",
     "toastStepDoneDesc": "다음 단계로 이동합니다.",
     "toastAllDoneTitle": "모든 단계를 완료했습니다",
     "toastAllDoneDesc": "이제 갤럭시 서버에서 직접 플레이해보세요."
   },
   "events": {
+    "kicker": "Galaxy Notice",
     "title": "갤럭시 서버 이벤트",
-    "subtitle": "디스코드 공지에서 제공된 이벤트 기록과 현재 공지 확인 흐름을 카드 리스트로 정리합니다.",
+    "subtitle": "디스코드 공지로 안내된 이벤트 기록을 일정과 진행 상태별로 정리합니다.",
     "all": "전체",
-    "weekendEvent": "주말 이벤트",
-    "specialEvent": "특별 이벤트",
-    "experienceEvent": "경험치 이벤트",
-    "live": "진행 중",
-    "upcoming": "예정",
-    "ended": "종료",
-    "ongoing": "지금 진행 중",
+    "typeFilterLabel": "이벤트 종류",
+    "statusFilterLabel": "진행 상태",
+    "type": {
+      "weekend": "주말 이벤트",
+      "special": "특별 이벤트",
+      "experience": "경험치 이벤트"
+    },
+    "status": {
+      "live": "진행 중",
+      "upcoming": "예정",
+      "ended": "종료"
+    },
+    "metrics": {
+      "total": "전체 이벤트"
+    },
+    "scheduleLabel": "일정",
+    "rewardLabel": "보상",
     "noEvents": "해당하는 이벤트가 없습니다",
+    "loadError": "이벤트를 불러올 수 없습니다.",
+    "discordHint": "최신 이벤트와 보상은 디스코드 공지 채널에서 확인합니다.",
     "authorLabel": "작성자: {{name}}"
   },
   "serverInfo": {
+    "kicker": "KOR_PVE · Galaxy · Since 2021",
     "title": "갤럭시 서버 정보",
     "subtitle": "한국 PVE 갤럭시 서버의 운영 규칙, 신규 지원, 파밍 순환 기준, 최신 SCUM 서버 설정 변화를 한곳에서 확인합니다.",
-    "overview": "서버 개요",
-    "overviewDesc": "갤럭시 서버의 기본 정보",
-    "rules": "서버 규칙",
-    "rulesDesc": "PVE 서버의 규칙과 정책",
-    "features": "지원 기능",
-    "featuresDesc": "신규 유저를 위한 다양한 지원",
-    "farmingAreas": "파밍 지역",
-    "farmingAreasDesc": "난이도별 파밍 지역 안내",
-    "discord": "디스코드 커뮤니티",
-    "discordDesc": "다른 플레이어들과 연결하세요",
-    "joinDiscord": "디스코드 참가하기",
+    "loadError": "서버 운영 정보를 불러올 수 없습니다.",
+    "programs": {
+      "kicker": "지원 프로그램",
+      "title": "신규 유저 지원",
+      "description": "웰컴팩, 복귀 지원, 차량 지원, PVP 예정자 연결은 디스코드 문의로 진행합니다.",
+      "process": "신청 방법",
+      "returnPolicy": "반납 기준",
+      "duration": "소요 시간"
+    },
+    "farming": {
+      "kicker": "파밍 지역",
+      "title": "난이도별 파밍 지역",
+      "rewards": "주요 보상",
+      "recommendation": "추천: {{value}}"
+    },
+    "farmingLevel": {
+      "starter": "뉴비",
+      "beginner": "초급",
+      "intermediate": "중급",
+      "advanced": "고급",
+      "endgame": "엔드게임"
+    },
+    "join": {
+      "kicker": "접속 순서",
+      "title": "갤럭시 서버 합류 순서"
+    },
+    "channels": {
+      "kicker": "디스코드",
+      "title": "디스코드 채널 안내"
+    },
+    "notice": {
+      "kicker": "공지 담당",
+      "contact": "문의: {{method}}"
+    },
+    "severity": {
+      "critical": "필수",
+      "important": "중요",
+      "standard": "표준"
+    },
     "pveTitle": "PVE",
     "pveDesc": "타인의 베이스, 깃발, 차량, 아이템을 침해하지 않는 협력형 서버입니다.",
     "squadPolicy": "스쿼드 기준",
     "squadPolicyDesc": "스쿼드당 깃발 1개, 최대 7명 기준으로 운영합니다.",
     "vehicleCare": "차량 관리",
     "vehicleCareDesc": "10일마다 시동과 이동 기록이 필요하며 상점원 안 방치 주차는 금지입니다.",
-    "discordCardDesc": "웰컴팩, 복귀 지원, 차량 지원, PVP 예정자 연결은 디스코드 문의로 진행합니다.",
-    "serverIpTitle": "서버 접속 IP",
-    "serverIpDesc": "SCUM 서버 목록 또는 직접 접속에서 아래 주소를 사용합니다.",
     "rulesKicker": "서버 규칙",
     "rulesTitle": "갤럭시 PVE 전체 규칙",
-    "noticeLabel": "공지 {{n}}",
-    "ruleSeverityStandard": "표준",
-    "ruleSeverityImportant": "중요",
-    "ruleSeverityCritical": "필수",
-    "settingsTitle": "최신 서버 설정 변화"
+    "settingsTitle": "최신 서버 설정 변화",
+    "settingsDescription": "2026년 SCUM 업데이트로 추가된 커스텀 서버 설정과 현재 기본값입니다. 갤럭시 서버의 실제 적용값은 디스코드 공지를 기준으로 확인합니다.",
+    "patchKicker": "패치 기록",
+    "patchTitle": "SCUM 업데이트 타임라인"
   },
   "serverInfoCard": {
     "loadError": "서버 정보를 불러올 수 없습니다.",
     "metaLine": "{{playStyle}} · Since {{year}} · 공지 작성자: {{author}}",
     "roomTitle": "검색 방제",
-    "serverInfoTitle": "서버 정보",
     "playStyle": "플레이 스타일",
     "operatingSince": "운영 시작",
     "yearSuffix": "{{year}}년",
     "sentry": "센트리",
     "none": "없음 (PVE)",
-    "noticeAuthor": "공지 작성자",
     "connectIp": "접속 IP",
     "searchKeywords": "검색 키워드",
     "supportFeatures": "지원 기능",
@@ -203,28 +370,68 @@
     "weekendEventOff": "미진행",
     "experienceEvent": "경험치 이벤트",
     "experienceEventOn": "현재 진행 중",
-    "experienceEventOff": "진행 예정",
+    "experienceEventUpcoming": "진행 예정",
+    "experienceEventOff": "진행 중인 이벤트 없음 (디스코드 공지 확인)",
     "notSupported": "미지원",
     "communityVibe": "커뮤니티 분위기",
     "communityVibeDesc": "가족 같은 분위기, 고인물/뉴비 공존",
     "otherFeatures": "기타 특징",
-    "joinDiscord": "디스코드 참가",
     "lastChecked": "마지막 확인: {{date}}"
   },
   "wiki": {
+    "kicker": "SCUM Wiki Hub",
     "title": "SCUM 위키 허브",
-    "description": "SCUM Wiki 공식 API에서 받아온 문서, 카테고리, 이미지를 갤럭시 서버 안에서 바로 찾아볼 수 있도록 정리했습니다. 원문을 그대로 옮기기보다 필요한 항목을 빠르게 찾고 훑어보는 데 초점을 맞췄습니다.",
-    "sourceBasis": "자료 기준",
-    "sourceSummary": "{{name}} · 문서 {{pages}}개 · 카테고리 {{categories}}개 · 이미지 메타 {{images}}개 · 로컬 이미지 {{cachedImages}}개",
+    "description": "SCUM Wiki 공식 API에서 받아온 핵심 문서 발췌와 게임 개요를 앱 안에서 바로 읽고, 문서·카테고리·이미지 목록을 검색합니다.",
+    "sourceChecked": "{{name}} · 확인일 {{date}}",
+    "sourceSynced": "{{name}} · 동기화 {{date}}",
     "openOriginal": "원문 열기",
+    "viewDetail": "자세히 보기",
+    "viewLabel": "위키 보기 방식",
+    "views": {
+      "overview": "요약 허브",
+      "game": "게임 개요",
+      "extracts": "원문 발췌",
+      "pages": "전체 문서",
+      "categories": "카테고리",
+      "images": "이미지"
+    },
+    "metrics": {
+      "pages": "문서",
+      "categories": "카테고리",
+      "images": "이미지 메타",
+      "cachedImages": "로컬 이미지"
+    },
+    "searchLabel": "위키 검색",
     "searchPlaceholder": "SCUM 문서, 카테고리, 이미지 검색",
-    "viewOverview": "요약 허브",
-    "viewPages": "전체 문서",
-    "viewCategories": "카테고리",
-    "viewImages": "이미지",
-    "loading": "SCUM 위키 카탈로그를 불러오는 중입니다.",
+    "resultCount": "{{count}}건",
+    "noResults": "검색 결과가 없습니다",
+    "noResultsDesc": "다른 검색어를 입력해 보세요.",
     "loadError": "SCUM 위키 카탈로그를 불러올 수 없습니다.",
-    "viewDetail": "자세히 보기"
+    "loadErrorDesc": "잠시 후 다시 시도하거나 원문 위키를 열어 주세요.",
+    "extractLabel": "{{title}} 원문 발췌",
+    "readExtract": "전문 읽기",
+    "extractSource": "{{name}}에서 발췌한 원문입니다.",
+    "imageMeta": "{{mime}} · {{size}}바이트",
+    "importance": {
+      "essential": "필수",
+      "important": "중요",
+      "optional": "선택"
+    },
+    "game": {
+      "developer": "개발사",
+      "publisher": "퍼블리셔",
+      "platform": "플랫폼",
+      "genre": "장르",
+      "releaseDate": "정식 출시일",
+      "mechanicsKicker": "핵심 시스템",
+      "mechanicsTitle": "SCUM 핵심 메커니즘",
+      "locationsKicker": "지역",
+      "locationsTitle": "지역별 난이도",
+      "resources": "자원",
+      "threats": "위협",
+      "animalsKicker": "야생동물",
+      "animalsTitle": "서버 설정으로 조절하는 동물 {{count}}종"
+    }
   },
   "discord": {
     "title": "디스코드 커뮤니티",
@@ -251,10 +458,16 @@
     "serverErrorTitle": "서버 오류",
     "serverErrorDesc1": "문제가 발생했습니다",
     "serverErrorDesc2": "잠시 후 다시 시도해주세요.",
-    "serverErrorRefresh": "새로고침",
-    "serverErrorContactPrefix": "문제가 지속되면"
+    "serverErrorRefresh": "새로고침"
   },
   "footer": {
+    "ticker": {
+      "address": "서버 {{address}}",
+      "version": "SCUM {{version}}",
+      "mode": "{{mode}} · SINCE {{year}}",
+      "discord": "디스코드 공지 확인"
+    },
+    "tickerLabel": "서버 상태 요약",
     "about": "갤럭시 서버",
     "aboutDesc": "SCUM 한국 PVE 커뮤니티 서버의 공식 정보 사이트입니다.",
     "quickLinks": "빠른 링크",
@@ -265,9 +478,10 @@
     "since": "서버 시작: {{year}}",
     "game": "게임: SCUM (Gamepires)",
     "mode": "플레이 모드: PVE",
+    "scumVersion": "SCUM 버전: {{version}}",
     "copyright": "© {{year}} {{name}}. 제작: {{creator}}",
     "verification": "자료 기준: SCUM 공식 자료 및 갤럭시 공지",
-    "lastUpdate": "마지막 업데이트: 2026-07-05",
+    "lastUpdate": "마지막 업데이트: {{date}}",
     "disclaimer": "이 웹사이트는 갤럭시 서버의 팬 가이드입니다. SCUM은 Gamepires의 저작권 게임입니다. 모든 정보는 최선을 다해 정확하게 유지되지만, 게임 업데이트에 따라 변경될 수 있습니다."
   }
 }

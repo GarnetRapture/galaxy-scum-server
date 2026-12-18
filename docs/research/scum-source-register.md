@@ -52,18 +52,18 @@ export const SOURCE_REFS = {
   "steam-store": {
     id: "source-scum-steam-store",
     title: "SCUM Steam Store",
-    url: "https://store.steampowered.com/app/513650/SCUM/",
+    url: "https://store.steampowered.com/app/513710/SCUM/",
     reliability: "steam",
-    checkedAt: "2026-07-05T00:00:00Z",
-    notes: "정식 출시일(2025-06-17), 개발사(Gamepires), 퍼블리셔(Gamepires), 게임 기본 설명 출처",
+    checkedAt: "2026-12-18T00:00:00Z",
+    notes: "정식 출시일(2025-06-17), 개발사(Gamepires), 퍼블리셔(Gamepires), 게임 기본 설명 출처. Steam 스토어 API appdetails?appids=513710으로 확인",
   },
-  "steam-news-into-the-wild": {
-    id: "source-scum-steam-news-2026-06-30",
-    title: "SCUM: INTO THE WILD - June Update | 1.3.1.0.125621",
-    url: "https://store.steampowered.com/news/app/513650",
+  "steam-news-<gid>": {
+    id: "source-steam-news-<gid>",
+    title: "<업데이트명> | <버전>",
+    url: "https://store.steampowered.com/news/app/513710/view/<gid>",
     reliability: "steam",
-    checkedAt: "2026-07-05T00:00:00Z",
-    notes: "버전 1.3.1.0.125621, 업데이트 날짜 2026-06-30, 주요 기능(자유 배회 랜드 동물, 기념 퀘스트, 요리, 묘비, 서버 설정) 확인",
+    checkedAt: "2026-12-18T00:00:00Z",
+    notes: "Steam News API(GetNewsForApp, appid=513710)의 패치 원문. 2026-06-30 June Update부터 2026-12-02 Christmas Update까지 20건을 src/data/current-version.data.ts의 versionHistory에서 파생해 등록",
   },
 
   // 갤럭시 서버 로컬 출처
@@ -114,16 +114,16 @@ export const SOURCE_REFS = {
 
 ### SCUM 게임 정보
 
-#### 1. SCUM 1.3.1.0.125621 버전 정보
+#### 1. SCUM 1.3.6.4.182282 버전 정보
 | 항목 | 정보 | 출처 | 등급 | 확인상태 | 마지막 확인 |
 |------|------|------|------|---------|-----------|
-| 버전 번호 | 1.3.1.0.125621 | Steam News | Tier 2 | verified | 2026-07-05 |
-| 업데이트명 | INTO THE WILD - June Update | Steam News | Tier 2 | verified | 2026-07-05 |
-| 출시일 | 2026-06-30 | Steam News | Tier 2 | verified | 2026-07-05 |
-| 공식 정식 출시 | 2025-06-17 | Steam Store | Tier 2 | verified | 2026-07-05 |
-| 개발사 | Gamepires | Steam Store | Tier 2 | verified | 2026-07-05 |
-| 퍼블리셔 | Gamepires | Steam Store | Tier 2 | verified | 2026-07-05 |
-| 플랫폼 | PC (Steam) | Steam Store | Tier 2 | verified | 2026-07-05 |
+| 버전 번호 | 1.3.6.4.182282 | Steam News | Tier 2 | verified | 2026-12-18 |
+| 업데이트명 | SCUM - Christmas Update | Steam News | Tier 2 | verified | 2026-12-18 |
+| 배포일 | 2026-12-02 | Steam News | Tier 2 | verified | 2026-12-18 |
+| 공식 정식 출시 | 2025-06-17 | Steam Store | Tier 2 | verified | 2026-12-18 |
+| 개발사 | Gamepires | Steam Store | Tier 2 | verified | 2026-12-18 |
+| 퍼블리셔 | Gamepires | Steam Store | Tier 2 | verified | 2026-12-18 |
+| 플랫폼 | PC (Steam, Windows) | Steam Store | Tier 2 | verified | 2026-12-18 |
 
 #### 2. 주요 게임 시스템
 | 시스템 | 포함 요소 | 출처 | 등급 | 확인상태 | 세부 재확인 |
@@ -221,7 +221,7 @@ export const SOURCE_REFS = {
 | 10 | 모든 부상/질병 목록 | partial | 부상명, 원인, 증상, 치료법, 회복 시간 | Tier 3 (Wiki) | 건강 가이드 작성 시 | source-scum-health-conditions |
 | 11 | 무기 성능 수치 | partial | 모든 무기: 대미지, 정확도, 연사속도, 희귀도 | Tier 3-4 (Wiki/Community) | 무기 가이드 작성 시 | source-scum-weapon-stats |
 | 12 | 동물/사냥 루팅 테이블 | partial | 동물 종류별 루팅 가능 아이템, 드롭률 | Tier 3-4 (Wiki/Community) | 사냥 가이드 작성 시 | source-scum-hunting-loot-table |
-| 13 | SCUM 최신 업데이트 (월 1회) | outdated | INTO THE WILD 이후 추가 패치 정보 | Tier 2 (Steam) | 월 1회 확인 | source-scum-steam-news-latest |
+| 13 | SCUM 최신 업데이트 (월 1회) | verified (2026-12-18, 1.3.6.4.182282까지 반영) | 2026-12-02 이후 추가 패치 정보 | Tier 2 (Steam News API, appid 513710) | 월 1회 확인 | source-steam-news-<gid> |
 
 ## 확인 프로세스
 
@@ -312,7 +312,7 @@ export const SOURCE_REFS = {
 ## 확인 상태 요약
 
 ### SCUM 공식 정보
-- **버전/업데이트** (1.3.1.0.125621, INTO THE WILD): verified (Tier 2)
+- **버전/업데이트** (1.3.6.4.182282, Christmas Update까지 20건): verified (Tier 2)
 - **게임 시스템 구조**: verified (Tier 2)
 - **시스템별 세부 메커니즘**: partial (Tier 3-4 필요)
 

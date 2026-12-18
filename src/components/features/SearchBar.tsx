@@ -1,26 +1,44 @@
-import React from "react"
+import { useId } from "react"
 import { Search, X } from "lucide-react"
-import { Input } from "@/components/ui/Input"
+import { Input, Label } from "@/components/ui"
 import { cn } from "@/shared/utils/cn"
 
-export interface SearchBarProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  onClear?: () => void
+export type SearchBarProps = {
+  value: string
+  onValueChange: (value: string) => void
+  label: string
+  placeholder: string
+  clearLabel: string
+  className?: string
 }
 
-export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
-  ({ className, value, onClear, ...props }, ref) => (
-    <div className="relative">
-      <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
-      <Input ref={ref} value={value} className={cn("pl-10 pr-10", className)} {...props} />
-      {value && onClear && (
-        <button
-          onClick={onClear}
-          className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      )}
+export function SearchBar({ value, onValueChange, label, placeholder, clearLabel, className }: SearchBarProps) {
+  const inputId = useId()
+
+  return (
+    <div className={cn("flex flex-col gap-2", className)}>
+      <Label htmlFor={inputId}>{label}</Label>
+      <div className="relative">
+        <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-neon" />
+        <Input
+          id={inputId}
+          type="search"
+          value={value}
+          onChange={(event) => onValueChange(event.target.value)}
+          placeholder={placeholder}
+          className="pr-11 pl-11"
+        />
+        {value.length === 0 ? null : (
+          <button
+            type="button"
+            onClick={() => onValueChange("")}
+            aria-label={clearLabel}
+            className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 cursor-pointer place-items-center text-ink-mute transition-colors hover:text-neon-violet"
+          >
+            <X aria-hidden className="size-4" />
+          </button>
+        )}
+      </div>
     </div>
   )
-)
-SearchBar.displayName = "SearchBar"
+}

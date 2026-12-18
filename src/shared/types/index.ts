@@ -3,7 +3,19 @@
  * 프로젝트 전역에서 사용되는 기본 타입들
  */
 
-import type { LocalizedText } from "@/domains/galaxy-server/content/types"
+export type LocaleCode = "ko" | "en"
+
+export type LocalizedText = Record<LocaleCode, string>
+
+export type {
+  ApiClientOptions,
+  ApiError,
+  ApiErrorCode,
+  ApiResponse,
+  PaginatedResponse,
+  PaginationMeta,
+  PaginationParams,
+} from "./api"
 
 // ============================================================================
 // 1. 출처 신뢰도 및 자료 상태 타입
@@ -81,7 +93,17 @@ export type ScumContentCategory =
   | "galaxyEvent"
   | "faq"
 
+export const DANGER_LEVELS = [1, 2, 3, 4, 5] as const
+
+export type DangerLevel = (typeof DANGER_LEVELS)[number]
+
 export type BeginnerPriority = 1 | 2 | 3 | 4 | 5
+
+export const BEGINNER_PRIORITIES: readonly BeginnerPriority[] = [1, 2, 3, 4, 5]
+
+export function isBeginnerPriority(value: number): value is BeginnerPriority {
+  return BEGINNER_PRIORITIES.some((priority) => priority === value)
+}
 
 // ============================================================================
 // 3. 출처 참조 및 자료 메타데이터
@@ -103,29 +125,7 @@ export type VerifiableContentMeta = {
   freshness: ContentFreshness
   checkedAt: string            // 마지막 확인 (ISO 8601)
   reviewBefore?: string        // 업데이트 확인 권장 날짜 (ISO 8601)
-  reviewReason?: string        // 업데이트 확인 이유
-}
-
-// ============================================================================
-// 4. API 응답 타입
-// ============================================================================
-
-export type ApiResponse<T> = {
-  success: boolean
-  data?: T
-  error?: {
-    code: string
-    message: string
-  }
-  timestamp: string            // ISO 8601
-}
-
-export type PaginatedResponse<T> = {
-  items: T[]
-  total: number
-  page: number
-  pageSize: number
-  hasMore: boolean
+  reviewReason?: LocalizedText
 }
 
 // ============================================================================

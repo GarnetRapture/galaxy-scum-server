@@ -1,5 +1,5 @@
-import type { ForwardRefExoticComponent, SVGProps } from "react"
 import {
+  AlertCircle,
   AlertTriangle,
   BadgeHelp,
   BadgeInfo,
@@ -7,6 +7,7 @@ import {
   Boxes,
   CalendarDays,
   Car,
+  CheckCircle2,
   ClipboardCheck,
   Crosshair,
   Dumbbell,
@@ -15,6 +16,7 @@ import {
   Fish,
   HeartPulse,
   Home,
+  Lock,
   Map,
   MapPin,
   MessageSquare,
@@ -32,18 +34,43 @@ import {
   Trophy,
   Utensils,
   Wrench,
+  XCircle,
   Zap,
+  BookOpenText,
+  CalendarClock,
+  CircleOff,
+  FileText,
+  Library,
+  Orbit,
+  Server,
+  Sprout,
+  TriangleAlert,
+  type LucideIcon,
 } from "lucide-react"
-import type { ScumContentCategory } from "@/shared/types"
+import type { ScumContentCategory, VerificationStatus } from "@/shared/types"
+import type { RouteKey } from "@/shared/types/routes"
 
-export type LucideIconComponent = ForwardRefExoticComponent<
-  Omit<SVGProps<SVGSVGElement>, "ref"> & {
-    size?: string | number
-    absoluteStrokeWidth?: boolean
-  }
->
+export const ROUTE_ICONS: Record<RouteKey, LucideIcon> = {
+  home: Orbit,
+  beginner: Sprout,
+  serverInfo: Server,
+  guides: BookOpenText,
+  wiki: Library,
+  events: CalendarClock,
+  guideDetail: FileText,
+  notFound: CircleOff,
+  serverError: TriangleAlert,
+}
 
-export const CATEGORY_ICONS: Record<ScumContentCategory, LucideIconComponent> = {
+export const VERIFICATION_STATUS_ICONS: Record<VerificationStatus, LucideIcon> = {
+  verified: CheckCircle2,
+  partial: AlertCircle,
+  "needs-review": AlertTriangle,
+  deprecated: XCircle,
+  "server-local-only": Lock,
+}
+
+export const CATEGORY_ICONS: Record<ScumContentCategory, LucideIcon> = {
   beginnerGuide: BookOpen,
   character: Dumbbell,
   skill: Crosshair,
@@ -95,6 +122,6 @@ export const GENERAL_ICONS = {
   rules: ShieldAlert,
 } as const
 
-export function getCategoryIcon(category: ScumContentCategory): LucideIconComponent {
+export function getCategoryIcon(category: ScumContentCategory): LucideIcon {
   return CATEGORY_ICONS[category]
 }

@@ -7,7 +7,8 @@ import {
   UserRoundCog,
   Wrench,
 } from "lucide-react"
-import type { LocalizedText } from "@/domains/galaxy-server/content/types"
+import type { ScumWikiHubSection } from "@/domains/scum/wiki/types"
+import type { LocalizedText } from "@/shared/types"
 import { resolveAssetUrl } from "@/shared/utils/asset-url"
 
 export const scumWikiSource = {
@@ -18,15 +19,12 @@ export const scumWikiSource = {
   api: "https://scum.wiki.gg/api.php",
 } as const
 
-export type ScumWikiHubSection = {
-  id: string
-  title: LocalizedText
-  sourceTitle: string
-  sourceUrl: string
-  icon: typeof UserRoundCog
-  summary: LocalizedText
-  bullets: LocalizedText[]
-}
+export const scumSkillGroups: LocalizedText[] = [
+  { ko: "Strength: Archery, Brawling, Handgun, Melee Weapons, Rifles", en: "Strength: Archery, Brawling, Handgun, Melee Weapons, Rifles" },
+  { ko: "Constitution: Endurance, Running", en: "Constitution: Endurance, Running" },
+  { ko: "Dexterity: Demolition, Driving, Flying, Stealth, Thievery, Throwing", en: "Dexterity: Demolition, Driving, Flying, Stealth, Thievery, Throwing" },
+  { ko: "Intelligence: Awareness, Camouflage, Engineering, Farming, Medical, Survival", en: "Intelligence: Awareness, Camouflage, Engineering, Farming, Medical, Survival" },
+]
 
 export const scumWikiHubSections: ScumWikiHubSection[] = [
   {
@@ -55,12 +53,7 @@ export const scumWikiHubSections: ScumWikiHubSection[] = [
       ko: "스킬은 캐릭터 생성 단계에서 선택하고, 이후 관련 행동을 수행하면서 성장합니다. 진행도는 현재 손실되지 않는 구조로 설명됩니다.",
       en: "Skills are chosen at character creation and grow through related actions afterward. Progress currently doesn't decay.",
     },
-    bullets: [
-      { ko: "Strength: Archery, Brawling, Handgun, Melee Weapons, Rifles", en: "Strength: Archery, Brawling, Handgun, Melee Weapons, Rifles" },
-      { ko: "Constitution: Endurance, Running", en: "Constitution: Endurance, Running" },
-      { ko: "Dexterity: Demolition, Driving, Flying, Stealth, Thievery, Throwing", en: "Dexterity: Demolition, Driving, Flying, Stealth, Thievery, Throwing" },
-      { ko: "Intelligence: Awareness, Camouflage, Engineering, Farming, Medical, Survival", en: "Intelligence: Awareness, Camouflage, Engineering, Farming, Medical, Survival" },
-    ],
+    bullets: scumSkillGroups,
   },
   {
     id: "weapons",

@@ -1,120 +1,130 @@
-import { AlertTriangle, Car, Server, Shield, Users } from "lucide-react"
-import { useLanguage } from "@/i18n"
-import { GALAXY_SERVER } from "@/shared/types/constants"
+import { useQuery } from "@tanstack/react-query"
+import { Car, Gauge, History, MapPinned, Shield, ShieldAlert, SlidersHorizontal, Users } from "lucide-react"
+import { AnimatedList } from "@/components/motion"
+import { KnowledgeCard, RuleCard, SourceList } from "@/components/features"
 import {
-  contentImages,
-  galaxyRules,
-  pickLocalizedText,
-  versionKnowledge,
-} from "@/data/galaxy-wiki-content.data"
-import type { LocaleCode } from "@/domains/galaxy-server/content/types"
-import { ServerInfoCard } from "@/features/server-landing/ServerInfoCard"
+  Alert,
+  AlertDescription,
+  CopyField,
+  HeaderMedia,
+  InfoListCard,
+  PageHeader,
+  Section,
+  SectionHeading,
+} from "@/components/ui"
+import { versionKnowledge } from "@/data/current-version.data"
+import { contentImages, galaxyRules } from "@/data/galaxy-wiki-content.data"
+import { PageMeta } from "@/features/layout/PageMeta"
+import { PageSkeleton } from "@/features/loading/LoadingSkeleton"
+import { CommunityGuide } from "@/features/server-info/CommunityGuide"
+import { FarmingZoneGrid } from "@/features/server-info/FarmingZoneGrid"
+import { ServerProgramGrid } from "@/features/server-info/ServerProgramGrid"
 import { DiscordCta } from "@/features/server-landing/DiscordCta"
-import "@/App.css"
-import "@/styles/scum-authentic.css"
+import { ServerInfoCard } from "@/features/server-landing/ServerInfoCard"
+import { PatchTimeline } from "@/features/version-status/PatchTimeline"
+import { ServerSettingsTable } from "@/features/version-status/ServerSettingsTable"
+import { useLanguage } from "@/i18n"
+import { galaxyServerInfoQuery } from "@/shared/api/galaxy-server"
+import { GALAXY_SERVER } from "@/shared/types/constants"
 
-const ruleSeverityKey = {
-  standard: "ruleSeverityStandard",
-  important: "ruleSeverityImportant",
-  critical: "ruleSeverityCritical",
-} as const
+const SERVER_CONTROL_HIGHLIGHT_IDS: readonly string[] = ["server-controls", "wildlife"]
 
 export function ServerInfoPage() {
-  const { t, language } = useLanguage()
-  const locale = language as LocaleCode
-  const headerImage = contentImages[1]
+  const { t, pick } = useLanguage()
+  const { data: info, isPending, isError } = useQuery(galaxyServerInfoQuery)
+  const [, headerImage] = contentImages
+  const controlHighlights = versionKnowledge.highlights.filter((section) => SERVER_CONTROL_HIGHLIGHT_IDS.includes(section.id))
+  const summaryTiles = [
+    { id: "pve", icon: Shield, title: t("serverInfo.pveTitle"), description: t("serverInfo.pveDesc") },
+    { id: "squad", icon: Users, title: t("serverInfo.squadPolicy"), description: t("serverInfo.squadPolicyDesc") },
+    { id: "vehicle", icon: Car, title: t("serverInfo.vehicleCare"), description: t("serverInfo.vehicleCareDesc") },
+  ]
 
   return (
-    <div className="galaxy-page">
-      <section className="galaxy-container galaxy-page-head galaxy-page-head--media">
-        <div>
-          <div className="galaxy-kicker">KOR_PVE · Galaxy · Since 2021</div>
-          <h1>{t("serverInfo.title")}</h1>
-          <p>{t("serverInfo.subtitle")}</p>
-        </div>
-        <img src={headerImage.src} alt={pickLocalizedText(headerImage.alt, locale)} />
-      </section>
+    <>
+      <PageMeta route="serverInfo" />
+      <PageHeader
+        eyebrow={t("serverInfo.kicker")}
+        title={t("serverInfo.title")}
+        description={t("serverInfo.subtitle")}
+        media={headerImage === undefined ? undefined : <HeaderMedia src={headerImage.src} alt={pick(headerImage.alt)} />}
+      >
+        <CopyField
+          value={GALAXY_SERVER.SERVER_ADDRESS}
+          label={t("common.serverAddress")}
+          copyLabel={t("common.copy")}
+          copiedLabel={t("common.copied")}
+          failedLabel={t("common.copyFailed")}
+        />
+      </PageHeader>
 
-      <section className="galaxy-container galaxy-server-summary">
-        <article className="galaxy-info-tile">
-          <Shield className="w-6 h-6" />
-          <h2>{t("serverInfo.pveTitle")}</h2>
-          <p>{t("serverInfo.pveDesc")}</p>
-        </article>
-        <article className="galaxy-info-tile">
-          <Users className="w-6 h-6" />
-          <h2>{t("serverInfo.squadPolicy")}</h2>
-          <p>{t("serverInfo.squadPolicyDesc")}</p>
-        </article>
-        <article className="galaxy-info-tile">
-          <Car className="w-6 h-6" />
-          <h2>{t("serverInfo.vehicleCare")}</h2>
-          <p>{t("serverInfo.vehicleCareDesc")}</p>
-        </article>
-        <article className="galaxy-info-tile">
-          <Server className="w-6 h-6" />
-          <h2>{t("serverInfo.serverIpTitle")}</h2>
-          <p>{t("serverInfo.serverIpDesc")}</p>
-          <strong className="galaxy-server-address">{GALAXY_SERVER.SERVER_ADDRESS}</strong>
-        </article>
-      </section>
-
-      <section className="galaxy-container">
+      <Section>
+        <AnimatedList
+          className="grid gap-5 md:grid-cols-3"
+          items={summaryTiles.map((tile) => ({
+            id: tile.id,
+            content: <InfoListCard icon={tile.icon} title={tile.title} description={tile.description} />,
+          }))}
+        />
         <ServerInfoCard />
-      </section>
+      </Section>
 
-      <section className="galaxy-container">
-        <DiscordCta />
-      </section>
+      <Section>
+        <SectionHeading
+          eyebrow={t("serverInfo.programs.kicker")}
+          title={t("serverInfo.programs.title")}
+          description={t("serverInfo.programs.description")}
+          icon={Gauge}
+        />
+        {isPending ? (
+          <PageSkeleton />
+        ) : isError ? (
+          <Alert tone="red">
+            <AlertDescription>{t("serverInfo.loadError")}</AlertDescription>
+          </Alert>
+        ) : (
+          <>
+            <ServerProgramGrid info={info} />
+            <SectionHeading as="h3" eyebrow={t("serverInfo.farming.kicker")} title={t("serverInfo.farming.title")} icon={MapPinned} />
+            <FarmingZoneGrid areas={info.farmingAreas} />
+            <CommunityGuide info={info} />
+            <SourceList sourceIds={info.meta.sourceIds} detailed />
+          </>
+        )}
+      </Section>
 
-      <section className="galaxy-container">
-        <div className="galaxy-section-heading">
-          <AlertTriangle className="w-5 h-5" />
-          <div>
-            <span>{t("serverInfo.rulesKicker")}</span>
-            <h2>{t("serverInfo.rulesTitle")}</h2>
-          </div>
-        </div>
-        <div className="galaxy-notice-list">
-          {galaxyRules.map((rule, index) => (
-            <article className={`galaxy-notice-card galaxy-notice-card--${rule.severity}`} key={rule.id}>
-              <div className="galaxy-notice-card__meta">
-                <span>{t("serverInfo.noticeLabel", "Notice {{n}}", { n: String(index + 1).padStart(2, "0") })}</span>
-                <span>{t("events.authorLabel", "Author: {{name}}", { name: GALAXY_SERVER.NOTICE_AUTHOR })}</span>
-                <strong>{t(`serverInfo.${ruleSeverityKey[rule.severity]}`)}</strong>
-              </div>
-              <h3>{pickLocalizedText(rule.title, locale)}</h3>
-              {rule.detail ? <p>{pickLocalizedText(rule.detail, locale)}</p> : null}
-            </article>
+      <Section>
+        <SectionHeading eyebrow={t("serverInfo.rulesKicker")} title={t("serverInfo.rulesTitle")} icon={ShieldAlert} />
+        <AnimatedList
+          className="grid gap-4 lg:grid-cols-2"
+          items={galaxyRules.map((rule, index) => ({ id: rule.id, content: <RuleCard rule={rule} index={index} /> }))}
+        />
+      </Section>
+
+      <Section>
+        <SectionHeading
+          eyebrow={versionKnowledge.version}
+          title={t("serverInfo.settingsTitle")}
+          description={t("serverInfo.settingsDescription")}
+          icon={SlidersHorizontal}
+        />
+        <ServerSettingsTable />
+        <div className="grid gap-5 lg:grid-cols-2">
+          {controlHighlights.map((section) => (
+            <KnowledgeCard key={section.id} section={section} eyebrow={versionKnowledge.version} />
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="galaxy-container galaxy-panel">
-        <div className="galaxy-section-heading">
-          <Shield className="w-5 h-5" />
-          <div>
-            <span>{versionKnowledge.version}</span>
-            <h2>{t("serverInfo.settingsTitle")}</h2>
-          </div>
-        </div>
-        <div className="galaxy-update-grid">
-          {versionKnowledge.highlights
-            .filter((section) => section.id === "server-controls" || section.id === "wildlife")
-            .map((section) => (
-              <article className="galaxy-info-tile" key={section.id}>
-                <h3>{pickLocalizedText(section.title, locale)}</h3>
-                <p>{pickLocalizedText(section.summary, locale)}</p>
-                <ul>
-                  {section.points.map((point) => (
-                    <li key={pickLocalizedText(point, locale)}>{pickLocalizedText(point, locale)}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-        </div>
-      </section>
-    </div>
+      <Section>
+        <SectionHeading eyebrow={t("serverInfo.patchKicker")} title={t("serverInfo.patchTitle")} icon={History} />
+        <PatchTimeline />
+      </Section>
+
+      <Section className="pt-0">
+        <DiscordCta />
+      </Section>
+    </>
   )
 }
 

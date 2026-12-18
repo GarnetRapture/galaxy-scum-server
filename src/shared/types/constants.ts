@@ -3,16 +3,17 @@
  */
 
 import { resolveAssetUrl } from "@/shared/utils/asset-url"
+import type { BeginnerPriority, LocalizedText, SourceReliability, VerificationStatus } from "./index"
 
 // ============================================================================
 // API 설정
 // ============================================================================
 
 export const API_CONFIG = {
-  BASE_URL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
-  TIMEOUT: 30000, // ms
-  RETRIES: 3,
-  CACHE_MAX_AGE: 5 * 60 * 1000, // 5분
+  TIMEOUT: 30_000,
+  RETRIES: 1,
+  CACHE_MAX_AGE: 5 * 60 * 1000,
+  CACHE_GC_TIME: 10 * 60 * 1000,
 } as const
 
 // ============================================================================
@@ -29,44 +30,22 @@ export const PAGINATION = {
 // 정보 확인 주기
 // ============================================================================
 
-export const REVIEW_SCHEDULE = {
-  TIER_2_MONTHLY: "월 1회", // Steam
-  TIER_3_QUARTERLY: "분기 1회", // Wiki
-  TIER_4_QUARTERLY: "분기 1회", // Community
-  TIER_5_MONTHLY: "월 1회", // Server Local
-} as const
+export const REVIEW_CADENCE: Partial<Record<SourceReliability, LocalizedText>> = {
+  steam: { ko: "월 1회 확인", en: "Checked monthly" },
+  wiki: { ko: "분기 1회 확인", en: "Checked quarterly" },
+  community: { ko: "분기 1회 확인", en: "Checked quarterly" },
+  "server-local": { ko: "월 1회 확인", en: "Checked monthly" },
+}
 
-// ============================================================================
-// 자료 상태별 배지
-// ============================================================================
+export type UiTone = "neon" | "yellow" | "green" | "orange" | "red" | "violet" | "muted"
 
-export const VERIFICATION_BADGES = {
-  verified: {
-    icon: "CheckCircle2",
-    color: "green",
-    tooltip: "공식 자료 기준 확인 완료",
-  },
-  partial: {
-    icon: "AlertCircle",
-    color: "yellow",
-    tooltip: "내용 확인 중",
-  },
-  "needs-review": {
-    icon: "AlertTriangle",
-    color: "orange",
-    tooltip: "업데이트 확인 필요",
-  },
-  deprecated: {
-    icon: "XCircle",
-    color: "red",
-    tooltip: "더 이상 유효하지 않음",
-  },
-  "server-local-only": {
-    icon: "Lock",
-    color: "blue",
-    tooltip: "갤럭시 서버 전용",
-  },
-} as const
+export const VERIFICATION_TONES: Record<VerificationStatus, UiTone> = {
+  verified: "green",
+  partial: "yellow",
+  "needs-review": "orange",
+  deprecated: "red",
+  "server-local-only": "neon",
+}
 
 // ============================================================================
 // 갤럭시 서버 설정
@@ -84,10 +63,12 @@ export const GALAXY_SERVER = {
   NOTICE_AUTHOR: "Galaxy Notice",
   SITE_CREATOR: "Nekoi",
   SINCE_YEAR: 2021,
+  TIME_ZONE: "Asia/Seoul",
 } as const
 
 export const GALAXY_BRAND_ASSETS = {
   LOGO: resolveAssetUrl("/assets/brand/scum-galaxy-logo.svg"),
+  WORDMARK: resolveAssetUrl("/assets/brand/scum-galaxy-wordmark.svg"),
   FAVICON: resolveAssetUrl("/favicon.svg"),
 } as const
 
@@ -118,14 +99,10 @@ export const CATEGORY_GROUPS = {
   ],
 } as const
 
-// ============================================================================
-// 우선순위별 색상
-// ============================================================================
-
-export const PRIORITY_COLORS = {
-  1: "#DC2626", // 빨강 (필수)
-  2: "#F59E0B", // 주황 (높음)
-  3: "#3B82F6", // 파랑 (보통)
-  4: "#6B7280", // 회색 (낮음)
-  5: "#9333EA", // 보라 (심화)
-} as const
+export const PRIORITY_TONES: Record<BeginnerPriority, UiTone> = {
+  1: "red",
+  2: "orange",
+  3: "neon",
+  4: "muted",
+  5: "violet",
+}

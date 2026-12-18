@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@/domains/galaxy-server/content/types"
+import type { LocalizedText } from "@/shared/types"
 
 export type ScumMissionTraderSection = {
   id: string

@@ -1,38 +1,44 @@
-import React from "react"
+import type { ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/shared/utils/cn"
+import type { UiTone } from "@/shared/types/constants"
 
-const alertVariants = cva("relative w-full rounded-lg border px-4 py-3 text-sm", {
-  variants: {
-    variant: {
-      default: "bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:border-blue-800",
-      success: "bg-green-50 text-green-900 border-green-200 dark:bg-green-950 dark:text-green-200 dark:border-green-800",
-      warning: "bg-yellow-50 text-yellow-900 border-yellow-200 dark:bg-yellow-950 dark:text-yellow-200 dark:border-yellow-800",
-      danger: "bg-red-50 text-red-900 border-red-200 dark:bg-red-950 dark:text-red-200 dark:border-red-800",
+const alertToneClasses = {
+  neon: "border-neon bg-neon/8 [&_[data-slot=alert-title]]:text-neon",
+  yellow: "border-neon-yellow bg-neon-yellow/8 [&_[data-slot=alert-title]]:text-neon-yellow",
+  green: "border-neon-green bg-neon-green/8 [&_[data-slot=alert-title]]:text-neon-green",
+  orange: "border-neon-orange bg-neon-orange/8 [&_[data-slot=alert-title]]:text-neon-orange",
+  red: "border-neon-red bg-neon-red/8 [&_[data-slot=alert-title]]:text-neon-red",
+  violet: "border-neon-violet bg-neon-violet/8 [&_[data-slot=alert-title]]:text-neon-violet",
+  muted: "border-line-strong bg-panel [&_[data-slot=alert-title]]:text-ink",
+} satisfies Record<UiTone, string>
+
+const alertVariants = cva(
+  "cy-chamfer cy-chamfer-sm relative grid w-full grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 border-l-2 px-5 py-4 text-sm text-ink-dim [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg]:size-5 [&>svg]:text-current [&:not(:has(>svg))]:grid-cols-1",
+  {
+    variants: {
+      tone: alertToneClasses,
     },
+    defaultVariants: { tone: "neon" },
   },
-  defaultVariants: { variant: "default" },
-})
-
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {}
-
-export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
-  ({ className, variant, ...props }, ref) => (
-    <div ref={ref} className={cn(alertVariants({ variant }), className)} {...props} />
-  )
 )
-Alert.displayName = "Alert"
 
-export const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h5 ref={ref} className={cn("mb-1 font-medium leading-tight", className)} {...props} />
-  )
-)
-AlertTitle.displayName = "AlertTitle"
+export type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertVariants>
 
-export const AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("text-sm opacity-90", className)} {...props} />
+export function Alert({ className, tone, ...props }: AlertProps) {
+  return <div data-slot="alert" role="note" className={cn(alertVariants({ tone }), className)} {...props} />
+}
+
+export function AlertTitle({ className, ...props }: ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="alert-title"
+      className={cn("font-display text-xs font-semibold uppercase tracking-label", className)}
+      {...props}
+    />
   )
-)
-AlertDescription.displayName = "AlertDescription"
+}
+
+export function AlertDescription({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="alert-description" className={cn("leading-relaxed text-ink-dim", className)} {...props} />
+}

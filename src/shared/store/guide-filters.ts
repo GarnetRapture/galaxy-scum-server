@@ -1,48 +1,19 @@
-/**
- * 가이드 필터 상태관리 (Zustand)
- */
-
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import type { ScumContentCategory, BeginnerPriority } from "@/shared/types"
+import type { GuideUrlQuery } from "@/shared/schemas/guide-search.schema"
 
-export interface GuideFiltersState {
-  query: string
-  category: ScumContentCategory | ""
-  minPriority: BeginnerPriority | 0
-  tags: string[]
-  page: number
+export const EMPTY_GUIDE_FILTERS: GuideUrlQuery = { query: "", category: undefined, priority: 0 }
 
-  setQuery: (query: string) => void
-  setCategory: (category: ScumContentCategory | "") => void
-  setMinPriority: (priority: BeginnerPriority | 0) => void
-  setTags: (tags: string[]) => void
-  setPage: (page: number) => void
-  resetFilters: () => void
+export type GuideFiltersState = {
+  lastFilters: GuideUrlQuery
+  rememberFilters: (filters: GuideUrlQuery) => void
 }
 
 export const useGuideFiltersStore = create<GuideFiltersState>()(
   persist(
     (set) => ({
-      query: "",
-      category: "",
-      minPriority: 0,
-      tags: [],
-      page: 1,
-
-      setQuery: (query) => set({ query, page: 1 }),
-      setCategory: (category) => set({ category, page: 1 }),
-      setMinPriority: (minPriority) => set({ minPriority, page: 1 }),
-      setTags: (tags) => set({ tags, page: 1 }),
-      setPage: (page) => set({ page }),
-      resetFilters: () =>
-        set({
-          query: "",
-          category: "",
-          minPriority: 0,
-          tags: [],
-          page: 1,
-        }),
+      lastFilters: EMPTY_GUIDE_FILTERS,
+      rememberFilters: (filters) => set({ lastFilters: filters }),
     }),
     {
       name: "guide-filters-store",

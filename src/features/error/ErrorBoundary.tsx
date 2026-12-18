@@ -1,65 +1,65 @@
-/**
- * 에러 바운더리
- */
+import { Component, type ErrorInfo, type ReactNode } from "react"
+import { Link } from "react-router-dom"
+import { Home, RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui"
+import { useLanguage } from "@/i18n"
+import { ROUTES } from "@/shared/types/routes"
+import { ErrorScreen } from "./ErrorScreen"
 
-import { Component, type ReactNode } from "react"
-import { AlertTriangle } from "lucide-react"
-import "@/App.css"
-import "@/styles/scum-authentic.css"
-
-interface Props {
+type ErrorBoundaryProps = {
   children: ReactNode
 }
 
-interface State {
-  hasError: boolean
-  error?: Error
+type ErrorBoundaryState = {
+  error: Error | null
 }
 
-export class ErrorBoundary extends Component<Props, State> {
-  constructor(props: Props) {
-    super(props)
-    this.state = { hasError: false }
+function BoundaryFallback({ error, onReset }: { error: Error; onReset: () => void }) {
+  const { t } = useLanguage()
+
+  return (
+    <ErrorScreen
+      code="ERR"
+      title={t("errorPage.boundaryTitle")}
+      description={`${t("errorPage.boundaryDesc1")} ${t("errorPage.boundaryDesc2")}`}
+      details={import.meta.env.DEV ? error.toString() : undefined}
+      actions={
+        <>
+          <Button asChild variant="primary">
+            <Link to={ROUTES.home.path} onClick={onReset}>
+              <Home aria-hidden />
+              {t("errorPage.boundaryBackHome")}
+            </Link>
+          </Button>
+          <Button variant="outline" onClick={() => window.location.reload()}>
+            <RefreshCw aria-hidden />
+            {t("errorPage.boundaryRefresh")}
+          </Button>
+        </>
+      }
+    />
+  )
+}
+
+export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  override state: ErrorBoundaryState = { error: null }
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { error }
   }
 
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error }
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error("ErrorBoundary caught:", error, errorInfo.componentStack)
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error("ErrorBoundary caught:", error, errorInfo)
+  private readonly resetError = () => {
+    this.setState({ error: null })
   }
 
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="galaxy-page error-page">
-          <div className="galaxy-container error-page__content">
-            <AlertTriangle className="error-page__icon" />
-            <h1>오류가 발생했습니다</h1>
-            <p>예상치 못한 문제가 발생했습니다.</p>
-            <p>페이지를 새로고침하거나 홈으로 돌아가주세요.</p>
-
-            <div className="error-page__actions">
-              <button onClick={() => (window.location.href = "/")} className="scum-button accent">
-                홈으로 이동
-              </button>
-              <button onClick={() => window.location.reload()} className="scum-button">
-                페이지 새로고침
-              </button>
-            </div>
-
-            {import.meta.env.DEV && this.state.error && (
-              <details className="scum-card error-page__details">
-                <summary>오류 세부사항 (개발 모드)</summary>
-                <pre>{this.state.error.toString()}</pre>
-              </details>
-            )}
-          </div>
-        </div>
-      )
+  override render() {
+    if (this.state.error !== null) {
+      return <BoundaryFallback error={this.state.error} onReset={this.resetError} />
     }
-
     return this.props.children
   }
 }

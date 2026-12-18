@@ -1,190 +1,175 @@
-/**
- * 갤럭시 서버 정보 - 실제 데이터
- */
+import type { ServerInfoSection } from "@/domains/galaxy-server/server-info/types"
+import type { VerifiableContentMeta } from "@/shared/types"
+import { localized } from "@/shared/utils/localized"
+import { INITIAL_SOURCE_CHECKED_AT } from "./source-registry.data"
 
-export const galaxyServerInfo = {
-  serverName: '갤럭시 서버',
-  searchKeyword: 'KOR_PVE',
-  fullName: '[KOR_PVE] SCUM 갤럭시 Since2021',
+const serverInfoMeta: VerifiableContentMeta = {
+  sourceIds: ["source-galaxy-server-local-2026-07-05", "source-galaxy-discord-current-notice"],
+  verificationStatus: "server-local-only",
+  knowledgeScope: "server-local-policy",
+  freshness: "patch-sensitive",
+  checkedAt: INITIAL_SOURCE_CHECKED_AT,
+  reviewBefore: "2027-01-18T00:00:00Z",
+  reviewReason: localized("디스코드 공지와 서버 운영 정책 변경 여부 확인", "Check for Discord notice and server policy changes"),
+}
 
-  basicInfo: {
-    startYear: 2021,
-    playStyle: 'PVE (Player vs Environment)',
-    region: '한국',
-    language: '한국어',
-    playerLevel: '고인물 + 뉴비 혼합',
-    community: '친화적, 협력 중심'
-  },
-
-  features: {
-    welcomePack: {
-      enabled: true,
-      description: '모든 신규 유저에게 시작 아이템 제공',
-      items: ['기본 도구', '기본 음식과 물', '의약품', '건설 재료'],
-      rewardLevel: '초기 생존에 충분한 수준'
-    },
-
-    vehicleRental: {
-      enabled: true,
-      description: '디스코드 문의 기준 차량 지원',
-      process: '디스코드 문의 채널에서 신청',
-      availability: '무제한',
-      rentalPolicy: '새 차량 구매 시에만 반납'
-    },
-
-    newbieCare: {
-      enabled: true,
-      description: '신규 유저 적응 지원',
-      duration: '약 15분',
-      content: ['게임 기본 설명', '생존 팁', '서버 규칙', '커뮤니티 안내'],
-      process: '디스코드에서 신청'
-    },
-
-    experienceEvent: {
-      status: '진행 중',
-      multiplier: '1.5x-2x',
-      benefit: '모든 활동의 경험치 증가',
-      duration: '월별 변동'
-    },
-
-    weekendEvent: {
-      schedule: '토요일, 일요일',
-      type: '특별 파밍 이벤트',
-      reward: '경험치 2배, 드롭율 증가',
-      announcement: '디스코드 #이벤트 채널'
-    }
-  },
-
-  noticeInfo: {
-    authorName: 'Galaxy Notice',
-    role: '공지 작성자',
-    responsibilities: [
-      '뉴비 케어 제공',
-      '차량 지원 안내',
-      '서버 규칙 안내',
-      '이벤트 공지',
-      '커뮤니티 안내'
+export const galaxyServerInfo: ServerInfoSection = {
+  welcomePack: {
+    description: localized("모든 신규 유저에게 시작 아이템을 지급합니다.", "Every new player receives starter items."),
+    items: [
+      localized("기본 도구", "Basic tools"),
+      localized("기본 음식과 물", "Basic food and water"),
+      localized("의약품", "Medical supplies"),
+      localized("건설 재료", "Building materials"),
     ],
-    contactMethod: '디스코드 DM 또는 멘션'
+    meta: serverInfoMeta,
+  },
+  vehicleRental: {
+    description: localized("디스코드 문의를 기준으로 차량을 지원합니다.", "Vehicles are provided through Discord support requests."),
+    process: localized("디스코드 문의 채널에서 신청합니다.", "Apply in the Discord support channel."),
+    returnPolicy: localized("새 차량을 살 때만 반납합니다.", "Return the rental only when you buy a new vehicle."),
+    meta: serverInfoMeta,
+  },
+  newbieCare: {
+    description: localized("신규 유저의 서버 적응을 돕습니다.", "Helps new players settle into the server."),
+    duration: localized("약 15분", "About 15 minutes"),
+    topics: [
+      localized("게임 기본 설명", "Game basics"),
+      localized("생존 팁", "Survival tips"),
+      localized("서버 규칙", "Server rules"),
+      localized("커뮤니티 안내", "Community guide"),
+    ],
+    process: localized("디스코드에서 신청합니다.", "Apply on Discord."),
+    meta: serverInfoMeta,
   },
 
   discordChannels: [
-    { name: '공지사항', purpose: '서버 공식 안내' },
-    { name: '뉴비질문', purpose: '신규 유저 질문' },
-    { name: '이벤트', purpose: '주간/월간 이벤트 안내' },
-    { name: '일반채팅', purpose: '자유로운 대화' },
-    { name: '게임팁', purpose: '게임 정보 공유' }
+    { id: "notice", name: localized("공지사항", "Announcements"), purpose: localized("서버 공식 안내", "Official server notices") },
+    { id: "newbie-questions", name: localized("뉴비질문", "Newbie questions"), purpose: localized("신규 유저 질문", "Questions from new players") },
+    { id: "events", name: localized("이벤트", "Events"), purpose: localized("주간·월간 이벤트 안내", "Weekly and monthly event notices") },
+    { id: "general", name: localized("일반채팅", "General chat"), purpose: localized("자유로운 대화", "Open conversation") },
+    { id: "game-tips", name: localized("게임팁", "Game tips"), purpose: localized("게임 정보 공유", "Sharing game knowledge") },
   ],
-
-  serverRules: [
+  notice: {
+    responsibilities: [
+      localized("뉴비 케어 제공", "Provides newbie care"),
+      localized("차량 지원 안내", "Guides vehicle support"),
+      localized("서버 규칙 안내", "Explains server rules"),
+      localized("이벤트 공지", "Announces events"),
+      localized("커뮤니티 안내", "Guides the community"),
+    ],
+    contactMethod: localized("디스코드 DM 또는 멘션", "Discord DM or mention"),
+  },
+  ruleGroups: [
     {
-      category: 'PVE 규칙',
+      id: "pve",
+      category: localized("PVE 규칙", "PVE rules"),
       rules: [
-        '플레이어 간 전투 금지',
-        '타 플레이어 기지 파괴 금지',
-        '타 플레이어 자원 무단 수집 금지'
-      ]
+        localized("플레이어 간 전투 금지", "No player-versus-player combat"),
+        localized("다른 플레이어 기지 파괴 금지", "No destroying other players' bases"),
+        localized("다른 플레이어 자원 무단 수집 금지", "No taking other players' resources without permission"),
+      ],
     },
     {
-      category: '커뮤니티 규칙',
+      id: "community",
+      category: localized("커뮤니티 규칙", "Community rules"),
       rules: [
-        '존중하는 태도 유지',
-        '혐오 발언 금지',
-        '스팸 금지',
-        '한국어 사용 권장'
-      ]
+        localized("존중하는 태도 유지", "Stay respectful"),
+        localized("혐오 발언 금지", "No hate speech"),
+        localized("스팸 금지", "No spam"),
+        localized("한국어 사용 권장", "Korean is the preferred language"),
+      ],
     },
     {
-      category: '서버 공지',
+      id: "server-notice",
+      category: localized("서버 공지", "Server notices"),
       rules: [
-        '서버 공지를 따를 것',
-        '부정 행위 엄격 처벌',
-        '계정 공유 금지'
-      ]
-    }
+        localized("서버 공지를 따릅니다", "Follow the server notices"),
+        localized("부정 행위는 엄격히 처벌합니다", "Cheating is strictly punished"),
+        localized("계정 공유 금지", "No account sharing"),
+      ],
+    },
   ],
 
   farmingAreas: [
     {
-      level: '뉴비',
-      locations: ['비치', '시작 지역'],
-      description: '초보자 친화적, 안전한 파밍 구역',
-      rewards: ['기본 자원', '음식'],
-      difficulty: '낮음',
-      recommendation: '신규 유저 필수 방문'
+      id: "starter",
+      level: "starter",
+      locations: [localized("해변", "Beach"), localized("시작 지역", "Starting area")],
+      description: localized("초보자에게 맞는 안전한 파밍 구역", "A safe loot zone suited to newcomers"),
+      rewards: [localized("기본 자원", "Basic resources"), localized("음식", "Food")],
+      recommendation: localized("신규 유저 필수 방문", "A must for new players"),
+      danger: 1,
     },
     {
-      level: '초급',
-      locations: ['농장', '시골 마을'],
-      description: '초급 플레이어용 균형잡힌 구역',
-      rewards: ['나무', '돌', '곡물'],
-      difficulty: '낮음-중간',
-      recommendation: '1-3일차 플레이어'
+      id: "beginner",
+      level: "beginner",
+      locations: [localized("농장", "Farms"), localized("시골 마을", "Rural villages")],
+      description: localized("초급 플레이어를 위한 균형 잡힌 구역", "A balanced zone for early players"),
+      rewards: [localized("나무", "Wood"), localized("돌", "Stone"), localized("곡물", "Grain")],
+      recommendation: localized("1~3일차 플레이어", "Players on days 1–3"),
+      danger: 2,
     },
     {
-      level: '중급',
-      locations: ['도시', '마을'],
-      description: '고급 아이템과 위험이 공존',
-      rewards: ['전자제품', '총기', '탄약'],
-      difficulty: '중간',
-      recommendation: '1주일 이상 플레이한 유저'
+      id: "intermediate",
+      level: "intermediate",
+      locations: [localized("도시", "Cities"), localized("마을", "Towns")],
+      description: localized("좋은 아이템과 위험이 함께 있는 구역", "Better items come with more danger"),
+      rewards: [localized("전자제품", "Electronics"), localized("총기", "Firearms"), localized("탄약", "Ammo")],
+      recommendation: localized("1주일 이상 플레이한 유저", "Players with a week or more"),
+      danger: 3,
     },
     {
-      level: '고급',
-      locations: ['벙커', '드라이버'],
-      description: '강력한 적과 희귀 아이템',
-      rewards: ['고급 무기', '기술 부품'],
-      difficulty: '높음',
-      recommendation: '10일 이상 경험자'
+      id: "advanced",
+      level: "advanced",
+      locations: [localized("벙커", "Bunkers"), localized("드라이버 파밍지", "Screwdriver zones")],
+      description: localized("강한 적과 희귀 아이템", "Tough enemies and rare items"),
+      rewards: [localized("고급 무기", "High-tier weapons"), localized("기술 부품", "Tech parts")],
+      recommendation: localized("10일 이상 경험자", "Players with 10+ days"),
+      danger: 4,
     },
     {
-      level: '엔드게임',
-      locations: ['원전', '폐쇄 시설'],
-      description: '최고 난이도, 팀플레이 권장',
-      rewards: ['최고급 기술 아이템'],
-      difficulty: '매우 높음',
-      recommendation: '30일 이상 경험자'
-    }
+      id: "endgame",
+      level: "endgame",
+      locations: [localized("원전", "Nuclear plant"), localized("폐쇄 시설", "Sealed facilities")],
+      description: localized("최고 난이도이며 팀플레이를 권장합니다", "Top difficulty; team play recommended"),
+      rewards: [localized("최고급 기술 아이템", "Top-tier tech items")],
+      recommendation: localized("30일 이상 경험자", "Players with 30+ days"),
+      danger: 5,
+    },
   ],
 
   joinProcess: [
     {
-      step: 1,
-      title: 'Steam에서 SCUM 구매',
-      description: 'Steam 라이브러리에서 SCUM을 검색하고 구매'
+      id: "buy",
+      title: localized("Steam에서 SCUM 구매", "Buy SCUM on Steam"),
+      description: localized("Steam에서 SCUM을 검색해 구매합니다.", "Search for SCUM on Steam and buy it."),
     },
     {
-      step: 2,
-      title: '갤럭시 서버 찾기',
-      description: '게임 서버 목록에서 "KOR_PVE" 또는 "갤럭시" 검색'
+      id: "find-server",
+      title: localized("갤럭시 서버 찾기", "Find Galaxy Server"),
+      description: localized("서버 목록에서 KOR_PVE 또는 갤럭시를 검색합니다.", "Search the server list for KOR_PVE or 갤럭시."),
     },
     {
-      step: 3,
-      title: '캐릭터 생성',
-      description: '게임에 스폰, 외형 커스터마이징, 스폰 위치 선택'
+      id: "create-character",
+      title: localized("캐릭터 생성", "Create a character"),
+      description: localized("외형을 정하고 스폰 위치를 고릅니다.", "Customise your look and choose a spawn location."),
     },
     {
-      step: 4,
-      title: '웰컴팩 수령',
-      description: '게임 메뉴에서 Welcome Pack 클레임'
+      id: "welcome-pack",
+      title: localized("웰컴팩 수령", "Claim the welcome pack"),
+      description: localized("게임 메뉴에서 Welcome Pack을 받습니다.", "Claim the Welcome Pack from the game menu."),
     },
     {
-      step: 5,
-      title: '디스코드 가입',
-      description: '갤럭시 서버 공식 디스코드 가입 및 자기소개'
+      id: "join-discord",
+      title: localized("디스코드 가입", "Join Discord"),
+      description: localized("갤럭시 서버 디스코드에 가입하고 자기소개를 남깁니다.", "Join the Galaxy Server Discord and introduce yourself."),
     },
     {
-      step: 6,
-      title: '뉴비 케어 신청 (선택)',
-      description: '디스코드 문의 채널에서 신규 유저 지원 신청'
-    }
+      id: "newbie-care",
+      title: localized("뉴비 케어 신청 (선택)", "Request newbie care (optional)"),
+      description: localized("디스코드 문의 채널에서 신규 유저 지원을 신청합니다.", "Request newcomer support in the Discord support channel."),
+    },
   ],
-
-  statistics: {
-    foundedYear: 2021,
-    onlinePlayers: '20-50명 (시간대별 변동)',
-    totalMembers: '150+ (누적)',
-    averagePlayTime: '일 평균 4-6시간',
-    communityType: '친화적이고 협력적'
-  }
+  meta: serverInfoMeta,
 }

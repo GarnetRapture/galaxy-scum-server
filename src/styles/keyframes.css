@@ -1,0 +1,138 @@
+@keyframes cy-glitch-a {
+  0% {
+    clip-path: inset(0 0 72% 0);
+    transform: translate(-2px, -1px);
+  }
+  20% {
+    clip-path: inset(12% 0 58% 0);
+    transform: translate(2px, 1px);
+  }
+  40% {
+    clip-path: inset(44% 0 30% 0);
+    transform: translate(-3px, 0);
+  }
+  60% {
+    clip-path: inset(8% 0 80% 0);
+    transform: translate(1px, -1px);
+  }
+  80% {
+    clip-path: inset(60% 0 12% 0);
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translate(2px, 0);
+  }
+}
+
+@keyframes cy-glitch-b {
+  0% {
+    clip-path: inset(70% 0 4% 0);
+    transform: translate(2px, 1px);
+  }
+  25% {
+    clip-path: inset(20% 0 64% 0);
+    transform: translate(-2px, -1px);
+  }
+  50% {
+    clip-path: inset(52% 0 24% 0);
+    transform: translate(3px, 0);
+  }
+  75% {
+    clip-path: inset(6% 0 86% 0);
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    clip-path: inset(84% 0 2% 0);
+    transform: translate(1px, -1px);
+  }
+}
+
+@keyframes cy-flicker {
+  0%,
+  19%,
+  21%,
+  62%,
+  64%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  63% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes cy-scan {
+  from {
+    transform: translateY(-40vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes cy-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(5%, -7%);
+  }
+  60% {
+    transform: translate(-8%, -3%);
+  }
+  80% {
+    transform: translate(7%, 6%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes cy-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cy-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cy-border-spin {
+  to {
+    --cy-angle: 360deg;
+  }
+}
+
+@keyframes cy-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes cy-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
